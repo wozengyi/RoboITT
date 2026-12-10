@@ -285,10 +285,3 @@ h2 { color:#1a3933; }
 
 .affiliations, .author-contacts, .film-caption { font-size:.875rem; }
 .motion-tile figcaption strong { font-size:1.125rem; line-height:1.35; }
-.mobile-chart { display:none; }
-@media (max-width:650px) {
-  .result-plot .success-chart { display:none; }
-  .mobile-chart { display:block; width:100%; height:auto; font-size:13px; }
-  #results .mobile-chart .plot-series text { font-size:13px; }
-  .mobile-chart .rate-label { paint-order:stroke; stroke:var(--color-plot-paper); stroke-width:3px; }
-}

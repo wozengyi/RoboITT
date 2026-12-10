@@ -285,13 +285,10 @@ h2 { color:#1a3933; }
 
 .affiliations, .author-contacts, .film-caption { font-size:.875rem; }
 .motion-tile figcaption strong { font-size:1.125rem; line-height:1.35; }
-.mobile-rates { display:none; }
+.mobile-chart { display:none; }
 @media (max-width:650px) {
   .result-plot .success-chart { display:none; }
-  .mobile-rates { display:table; width:100%; border-collapse:collapse; margin-top:.75rem; font-size:.875rem; line-height:1.4; }
-  .mobile-rates th, .mobile-rates td { text-align:right; padding:.55rem .2rem; }
-  .mobile-rates th:first-child { text-align:left; }
-  .mobile-rates thead { border-bottom:1px solid var(--color-plot-grid); }
-  .mobile-rates td { position:relative; padding-bottom:.8rem; }
-  .mobile-rates td::after { content:""; position:absolute; bottom:.35rem; left:.2rem; width:calc(var(--rate) - .2rem); height:2px; background:var(--series-color); }
+  .mobile-chart { display:block; width:100%; height:auto; font-size:13px; }
+  #results .mobile-chart .plot-series text { font-size:13px; }
+  .mobile-chart .rate-label { paint-order:stroke; stroke:var(--color-plot-paper); stroke-width:3px; }
 }

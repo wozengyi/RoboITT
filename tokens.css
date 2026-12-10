@@ -1,0 +1,39 @@
+/* Hallmark stamp: Action Intelligence VIS v1.3 palette with RoboITT typography. */
+/* Critique: brand blue carries navigation and data, while status colors mark the intervention. */
+@font-face { font-family: Instrument Sans; src: url("assets/instrument-sans.woff2") format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap; }
+
+:root {
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: Consolas, monospace;
+  --color-navy: #2F4E74;
+  --color-system-blue: #3F628B;
+  --color-fold-light: #ADC7FD;
+  --color-paper: #F2EFE7;
+  --color-paper-2: #FBFAF5;
+  --color-paper-3: #E9E5DA;
+  --color-ink: #11120F;
+  --color-muted: color-mix(in srgb, var(--color-ink) 74%, var(--color-paper));
+  --color-rule: rgba(17, 18, 15, .13);
+  --color-edge: rgba(17, 18, 15, .26);
+  --color-control-border: color-mix(in srgb, var(--color-ink) 60%, var(--color-paper));
+  --color-proactive: var(--color-system-blue);
+  --color-reactive: #7A561C;
+  --color-success: #2F6B54;
+  --color-failure: #9C3F3A;
+  --color-failure-soft: #F2DEDA;
+  --color-accent: var(--color-navy);
+  --color-accent-hover: var(--color-system-blue);
+  --color-accent-ink: var(--color-paper-2);
+  --color-focus: var(--color-system-blue);
+  --color-plot-paper: var(--color-paper-2);
+  --color-plot-ink: var(--color-ink);
+  --color-plot-muted: var(--color-muted);
+  --color-plot-grid: var(--color-edge);
+  --color-plot-clean: var(--color-navy);
+  --color-plot-random: var(--color-system-blue);
+  --radius: 6px;
+  --measure: 1360px;
+  --gutter: clamp(16px, 4vw, 60px);
+  --column-gap: clamp(18px, 3vw, 44px);
+}

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboITT turns failed robot rollouts into corrective demonstrations for vision-language-action post-training.">
+  <meta name="theme-color" content="#2F4E74">
+  <title>RoboITT | It Takes Two</title>
+  <link rel="preload" href="assets/film.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>RoboITT</a>
+      <nav class="nav" aria-label="On this page">
+        <a href="#method">Method</a><a href="#real-robot">Real robot</a><a href="#results">Results</a><a href="#abstract">Abstract</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="project-opening shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="opening-copy">
+        <div>
+          <h1 id="hero-title">It Takes Two</h1>
+          <p class="paper-subtitle">Learning from Replayed Robot Failures via Proactive and Reactive Takeovers</p>
+          <div class="authors">
+            <span>Zengyi Wo <sup>1,2</sup></span>
+            <span>Yukang Cao <sup>2</sup></span>
+            <span>Shiyu Zhang <sup>1</sup></span>
+            <span>Zeyu Lou <sup>1,2</sup></span>
+            <span>Chengjing Yuan <sup>2</sup></span>
+            <span>ZY Cui <sup>1</sup></span>
+            <span>Jingkang Yang <sup>2</sup></span>
+            <span>Liang Wang <sup>3</sup></span>
+            <span>Chenyang Si <sup>1,2,†</sup></span>
+          </div>
+          <details class="contact-details" open><summary>Affiliations &amp; contact</summary>
+          <div class="affiliations">
+            <span><sup>1</sup> Nanjing University</span>
+            <span><sup>2</sup> Action Intelligence</span>
+            <span><sup>3</sup> Institute of Automation, Chinese Academy of Sciences</span>
+          </div>
+          <div class="author-contacts"><a href="mailto:zengyiwo@gmail.com">zengyiwo@gmail.com</a> <a href="mailto:chenyang.si@nju.edu.cn" aria-label="Chenyang Si, corresponding author: chenyang.si@nju.edu.cn">chenyang.si@nju.edu.cn</a></div>
+          </details>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#film" data-watch><span class="play-icon" aria-hidden="true"></span>Watch the demo</a>
+          <a class="button secondary" href="assets/paper.pdf">Read the paper</a>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="film-section" id="film" aria-label="Project demo">
+      <figure>
+        <div class="film-player">
+        <video class="feature-film" id="film-video" controls playsinline preload="none" poster="assets/film.webp" src="RoboITT-Demo.mp4" aria-label="Full RoboITT demonstration film"></video>
+          <button type="button" class="film-cover" aria-label="Play the RoboITT demonstration" hidden>
+            <span><img src="assets/ep46-before.webp" alt=""><b>Before grasp · 6.43 s</b></span>
+            <span><img src="assets/ep46-miss.webp" alt=""><svg class="gap-mark" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M218 146 L179 156 m7 -7 -7 7 10 2" fill="none" stroke="#6e201b" stroke-width="4"/><path d="M218 146 L179 156 m7 -7 -7 7 10 2" fill="none" stroke="#ffd7a5" stroke-width="2"/></svg><b>Missed pickup · 8.03 s</b></span>
+            <i aria-hidden="true">▶</i>
+          </button>
+        </div>
+        <figcaption class="media-note film-caption">
+          <span>1 min 59 sec</span>
+          <span>Music by J. S. Bach, BWV 846, performed by <a href="https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg">Kimiko Ishizaka</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    </div>
+    <div class="findings shell" aria-label="Simulation and real-robot results after two rounds of post-training">
+      <p>Policy success rate</p>
+      <a href="#results"><span>RoboTwin · Round 2</span><span class="condition-pair"><span>Clean <strong>83.28%</strong></span><span>Random <strong>57.14%</strong></span></span></a>
+      <a href="assets/paper.pdf#page=13"><span>Real robot · Round 1 → 2</span><strong>55% → 85%</strong><span>11/20 → 17/20 trials</span></a>
+    </div>
+
+    <section class="shell section" id="method" aria-labelledby="method-title" data-motion-group>
+      <div class="section-head">
+        <div>
+          <h2 id="method-title">How RoboITT works</h2>
+          <p>RoboITT revisits two states from a single failed bowl-stacking attempt.</p>
+        </div>
+        <button class="button secondary" type="button" data-motion-toggle aria-pressed="false" hidden>Play animations</button>
+      </div>
+      <figure class="paper-diagram">
+        <figcaption><strong>Method overview</strong><a href="assets/method-overview.pdf">View full diagram (PDF)</a></figcaption>
+        <a href="assets/method-overview.pdf" aria-label="Open the full method overview"><img loading="lazy" width="2000" height="1230" src="assets/method-overview.webp" alt="Failed rollouts pass through attribution, takeover selection, program repair and data quality control before corrective segments are used to update the policy."></a>
+      </figure>
+      <div class="paired" data-motion-scene>
+        <figure class="motion-tile branch proactive" id="proactive">
+          <img class="motion-frame" src="assets/bowl-before.webp" data-loop="assets/bowl-before-loop.webp" width="480" height="360" loading="lazy" alt="The gripper completes the bowl stack after a proactive takeover">
+          <figcaption>
+            <strong>Before the error</strong>
+            <span>Proactive takeover at step 258</span>
+          </figcaption>
+        </figure>
+        <figure class="motion-tile branch reactive" id="reactive">
+          <img class="motion-frame" src="assets/bowl-onset.webp" data-loop="assets/bowl-onset-loop.webp" width="480" height="360" loading="lazy" alt="The gripper completes the same bowl stack after a reactive takeover">
+          <figcaption>
+            <strong>At the first sign of error</strong>
+            <span>Reactive takeover at step 263</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="media-note">The original rollout timed out. In both branches, a state-aware program takes over and completes the stack.</p>
+      <p class="method-note">At either point, the frozen policy can try a different continuation, or a state-aware program can replan from the current state.</p>
+    </section>
+
+    <section class="shell section" id="training" aria-labelledby="training-title" data-motion-group>
+      <div class="section-head">
+        <div>
+          <h2 id="training-title">Filter the training actions</h2>
+          <p>The gripper hovers without contact for 68 actions. The simulator records success when it contacts the bell.</p>
+        </div>
+        <button class="button secondary" type="button" data-motion-toggle aria-pressed="false" hidden>Play animation</button>
+      </div>
+      <div class="training-visual" data-motion-scene>
+        <figure class="motion-tile bell-tile">
+          <img class="motion-frame" src="assets/bell-contact.webp" data-loop="assets/bell-press-loop.webp" width="480" height="360" loading="lazy" alt="Episode 41. A left wrist close-up shows the gripper contacting the bell at the final observation, when the simulator registers success.">
+          <figcaption>
+            <strong>Ring the bell</strong>
+            <span>Simulation, episode 41. Left wrist close-up at contact.</span>
+          </figcaption>
+        </figure>
+        <figure class="cut-example" aria-labelledby="cut-title">
+          <figcaption>
+            <strong id="cut-title">103 actions reviewed</strong>
+            <span>Actions 15 through 117</span>
+          </figcaption>
+          <div class="segment-strip" aria-hidden="true">
+            <span class="cut-prefix"></span><span class="cut-kept"></span><span class="cut-removed"></span><span class="cut-kept"></span>
+          </div>
+          <div class="cut-counts">
+            <span><strong>32</strong> kept</span>
+            <span><strong>68</strong> removed</span>
+            <span><strong>3</strong> kept</span>
+          </div>
+          <p class="media-note">The 15 actions before takeover are excluded from the training loss. Each retained segment becomes a separate training sample.</p>
+        </figure>
+      </div>
+      <p class="method-note">RoboITT fine-tunes on retained segments, original demonstrations, and earlier corrections. Failures from the updated policy guide the next round.</p>
+    </section>
+
+    <section class="shell section" id="real-robot" aria-labelledby="robot-title" data-motion-group>
+      <div class="section-head">
+        <div>
+          <h2 id="robot-title">From takeovers to autonomy</h2>
+          <p>Two human takeovers of the same failed insertion provide training data.</p>
+        </div>
+        <button class="button secondary" type="button" data-motion-toggle aria-pressed="false" hidden>Play animations</button>
+      </div>
+      <div class="robot-trials" data-motion-scene>
+        <div class="replay-group"><h3>Same failed rollout <small>Ep 46</small></h3><div class="replay-pair">
+        <figure class="motion-tile branch proactive">
+          <img class="motion-frame" src="assets/robot-before.webp" data-loop="assets/robot-before-loop.webp" width="480" height="360" loading="lazy" alt="The gripper releases the seated part after an early human takeover">
+          <figcaption>
+            <strong>Proactive takeover</strong>
+            <span>Human correction used for training</span>
+          </figcaption>
+        </figure>
+        <figure class="motion-tile branch reactive">
+          <img class="motion-frame" src="assets/robot-onset.webp" data-loop="assets/robot-onset-loop.webp" width="480" height="360" loading="lazy" alt="The seated part remains in the base after a human recovery">
+          <figcaption>
+            <strong>Reactive takeover</strong>
+            <span>Human correction used for training</span>
+          </figcaption>
+        </figure>
+        </div></div>
+        <div class="autonomy-group"><h3>Autonomous trial <small>Ep 18</small></h3>
+        <figure class="motion-tile branch autonomous">
+          <img class="motion-frame" src="assets/robot-autonomous.webp" data-loop="assets/robot-autonomous-loop.webp" width="480" height="360" loading="lazy" alt="An autonomous robot releases the seated part and withdraws its gripper">
+          <figcaption>
+            <strong>Policy execution</strong>
+            <span>Successful insertion after training</span>
+          </figcaption>
+        </figure>
+      </div>
+      </div>
+      <p class="media-note">The human takeovers start from frames 193 and 241 of episode 46. The trained policy completes the insertion without human intervention in a separate trial, episode 18.</p>
+      <figure class="paper-diagram annotated-rollout" id="annotated-rollout">
+          <figcaption><strong>Figure 1 · Real-robot rollouts</strong><a href="assets/annotated-rollout.pdf">View full figure (PDF)</a></figcaption>
+          <a href="assets/annotated-rollout.pdf" aria-label="Open Figure 1 at full resolution"><img loading="lazy" width="2000" height="1151" src="assets/annotated-rollout.webp" alt="Annotated wrist-camera frames show the missed pickup, paired takeover outcomes and the corrective actions retained for training."></a>
+        </figure>
+    </section>
+
+    <section class="shell section" id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <div>
+          <h2 id="results-title">Success rises in both settings</h2>
+          <p>Simulation and real-robot success across two rounds of post-training.</p>
+        </div>
+      </div>
+      <figure class="result-plate">
+        <div class="result-layout">
+          <div class="result-plot">
+            <p>Success rate (%)</p>
+            <svg class="success-chart" viewBox="0 0 600 291" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Simulation and real-robot success by training round</title>
+              <desc id="chart-desc">Clean success rates were 70.68% for Base, 80.16% for Hybrid R1, and 83.28% for Hybrid R2. Random success rates were 43.74%, 53.08%, and 57.14%, respectively. Real peg insertion rose from 5% (1/20) to 55% (11/20) and 85% (17/20).</desc>
+              <g class="plot-grid">
+                <path d="M48 34H467 M48 139H467 M48 244H467"/>
+              </g>
+              <g class="plot-label" text-anchor="end">
+                <text x="35" y="39">100</text><text x="35" y="144">50</text><text x="35" y="249">0</text>
+              </g>
+              <g class="plot-label" text-anchor="middle">
+                <text x="86" y="275">Base</text><text x="262" y="275">Round 1</text><text x="438" y="275">Round 2</text>
+              </g>
+              <g class="plot-series plot-clean">
+                <polyline points="86,95.572 262,75.664 438,69.112"/>
+                <circle cx="86" cy="95.572" r="5"/><circle cx="262" cy="75.664" r="5"/><circle cx="438" cy="69.112" r="6"/>
+                <g text-anchor="middle"><text x="86" y="80">70.68</text><text x="262" y="60">80.16</text><text x="438" y="53">83.28</text></g>
+                <text x="470" y="74">Sim · Clean</text>
+              </g>
+              <g class="plot-series plot-random">
+                <polyline points="86,152.146 262,132.532 438,124.006"/>
+                <rect x="81" y="147.146" width="10" height="10"/><rect x="257" y="127.532" width="10" height="10"/><rect x="433" y="119.006" width="10" height="10"/>
+                <g text-anchor="middle"><text x="86" y="174">43.74</text><text x="262" y="170">53.08</text><text x="438" y="166">57.14</text></g>
+                <text x="470" y="129">Sim · Random</text>
+              </g>
+            <g class="plot-series plot-real">
+                <polyline points="86,233.5 262,128.5 438,65.5"/>
+                <circle cx="86" cy="233.5" r="5"/><circle cx="262" cy="128.5" r="5"/><circle cx="438" cy="65.5" r="5"/>
+                <g text-anchor="middle"><text x="102" y="217">5% · 1/20</text><text x="269" y="117">55% · 11/20</text><text x="439" y="24">85% · 17/20</text></g>
+                <path d="M438 31V57 M446 63L468 44" fill="none" stroke="currentColor"/>
+                <text x="472" y="45">Real · Peg</text>
+              </g></svg>
+            <table class="mobile-rates" aria-label="Success rate by setting and training round">
+              <thead><tr><th scope="col">Setting</th><th scope="col">Base</th><th scope="col">Round 1</th><th scope="col">Round 2</th></tr></thead>
+              <tbody>
+                <tr class="plot-clean"><th scope="row">Sim · Clean</th><td style="--rate:70.68%">70.68%</td><td style="--rate:80.16%">80.16%</td><td style="--rate:83.28%">83.28%</td></tr>
+                <tr class="plot-random"><th scope="row">Sim · Random</th><td style="--rate:43.74%">43.74%</td><td style="--rate:53.08%">53.08%</td><td style="--rate:57.14%">57.14%</td></tr>
+                <tr class="plot-real"><th scope="row">Real · Peg</th><td style="--rate:5%">5%</td><td style="--rate:55%">55%</td><td style="--rate:85%">85%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-change">
+            <p>Simulation gain from Base to Round 2 (percentage points)</p>
+            <dl class="result-deltas">
+              <div><dt>Clean</dt><dd><span>+12.60</span> <small>pp</small></dd></div>
+              <div><dt>Random</dt><dd><span>+13.40</span> <small>pp</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>
+          <span>Sim: mean over 50 equally weighted RoboTwin tasks, 100 trials per task and setting. Real: peg insertion, 20 trials per policy.</span>
+          <a href="assets/paper.pdf#page=10">Simulation · Table 1</a><a href="assets/paper.pdf#page=13">Real robot · Table 5</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>A robot’s own failures expose gaps in its policy, yet the actions recorded in a failed trial offer little guidance on how to close them. What is missing is a demonstration of what the robot could have done differently, either to prevent the error or to finish the task once the error has occurred. We introduce <strong>RoboITT</strong>, a recursively self-improving post-training method that turns a policy’s failed rollouts into corrective demonstrations for improving vision-language-action (VLA) policies.</p>
+        <p>Specifically, RoboITT first identifies when an error first becomes visible and replays the trial from that point to find a continuation that can still complete the task. It also searches backward for a nearby state where taking over can prevent the error in the first place. At either point, the frozen policy can sample an alternative continuation, or a state-aware program can replan from the current robot and object configurations. Considering that even a successful correction can contain ineffective actions, RoboITT filters out ineffective actions within otherwise successful corrections and also excludes pre-takeover actions from the training loss.</p>
+        <p>The retained segments are combined with original demonstrations and earlier corrections to update the policy, whose subsequent failures guide the next round of collection. Across 50 RoboTwin 2.0 bimanual tasks, two rounds of RoboITT raise π0.5 base policy success from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random.</p>
+      </div>
+    </section>
+
+    <section class="shell section paper-section" id="paper" aria-labelledby="paper-title">
+      <div class="paper-detail">
+        <h2 id="paper-title">Citation</h2>
+        <p class="paper-title"><cite>It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers</cite></p>
+      </div>
+      <div class="paper-actions"><a class="button secondary" href="assets/paper.pdf">Paper PDF</a><button class="button secondary" type="button" id="copy-citation" hidden>Copy BibTeX</button><span class="copy-status" role="status"></span></div>
+      <details class="citation">
+        <summary>BibTeX</summary>
+        <pre id="bibtex">@misc{wo2026itt,
+  title = {It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers},
+  author = {Wo, Zengyi and Cao, Yukang and Zhang, Shiyu and Lou, Zeyu and Yuan, Chengjing and Cui, ZY and Yang, Jingkang and Wang, Liang and Si, Chenyang},
+  year = {2026}
+}</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="shell footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>RoboITT</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

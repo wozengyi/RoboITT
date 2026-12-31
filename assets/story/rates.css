@@ -1,0 +1,175 @@
+/* Shared by the main comparison and the full results dialog. */
+#policy-rates {
+  container-type:inline-size;
+  --lane-label:29%;
+  --lane-rule:#dfdacf;
+  --lane-paper:var(--page,#fbfaf7);
+  color:var(--ink,#1d1b18);
+  font-family:var(--sans,var(--font-body,system-ui)),sans-serif;
+  font-variant-numeric:tabular-nums;
+  width:100%;
+  min-width:0;
+}
+#policy-rates.training-plot {--lane-label:max(29%,110px)}
+#policy-rates .rate-stages {
+  display:grid;
+  grid-template-columns:var(--lane-label) repeat(3,1fr);
+  align-items:center;
+  height:clamp(42px,9.8cqw,58px);
+  font-size:clamp(12px,3.1cqw,17px);
+  font-weight:560;
+  text-align:center;
+}
+#policy-rates .rate-scale {
+  font-size:.87em;
+  color:var(--muted,#615c55);
+  font-weight:430;
+  text-align:left;
+}
+#policy-rates .rate-lane {
+  --series:#17614f;
+  display:grid;
+  grid-template-columns:var(--lane-label) 1fr;
+  height:clamp(77px,16cqw,109px);
+  position:relative;
+  align-items:stretch;
+}
+#policy-rates [data-series=real] {height:clamp(131px,32cqw,212px)}
+#policy-rates [data-series=clean] {--series:#385f88}
+#policy-rates [data-series=random] {--series:#9b4d26}
+#policy-rates .rate-key {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:.25em;
+  color:var(--series);
+  font-family:inherit;
+  font-size:clamp(12px,3.18cqw,18px);
+  font-weight:615;
+  line-height:1.25;
+  text-align:left;
+  background:none;
+  border:none;
+  padding:0;
+  letter-spacing:-.022em;
+  cursor:pointer;
+}
+#policy-rates .rate-change {
+  font-size:.9em;
+  font-weight:480;
+  color:var(--muted,#615c55);
+  letter-spacing:-.01em;
+}
+#policy-rates [data-series=real] .rate-change {
+  font-size:clamp(21px,5.45cqw,37px);font-weight:640;letter-spacing:-.044em;color:var(--series)
+}
+#policy-rates .rate-replay {
+  display:flex;gap:.4em;align-items:center;justify-self:start;min-height:36px;
+  padding:0;background:none;border:0;cursor:pointer;color:var(--muted,#615c55);
+  font:500 clamp(12px,2.64cqw,16px)/1.2 var(--sans);letter-spacing:-.01em
+}
+#policy-rates .rate-replay svg {width:1.13em;height:1.13em;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#policy-rates .rate-replay:is(:hover,:focus-visible) {color:#17614f;text-decoration:underline;text-underline-offset:.2em}
+#policy-rates .rate-plot {
+  position:relative;
+  margin:clamp(25px,5.9cqw,37px) 0 clamp(10px,2.4cqw,16px);
+
+  color:var(--series);
+}
+#policy-rates .rate-guide {
+  position:absolute;display:flex;align-items:center;gap:.5em;
+  color:#777168;transform:translateY(50%);line-height:1;font-size:clamp(10px,2.1cqw,13px);
+  font-weight:420;text-align:right;justify-content:flex-end;
+  width:calc(100% + 3.65em);left:-3.65em
+}
+#policy-rates .rate-guide::after {
+  content:"";width:calc(100% - 3.65em);border-bottom:1px dashed var(--lane-rule)
+}
+#policy-rates .rate-guide:first-child::after {border-bottom-style:solid}
+#policy-rates .rate-trace,#policy-rates .rate-area {position:absolute;inset:0}
+#policy-rates .rate-area {background:linear-gradient(180deg,#247c5e44,#247c5e08)}
+#policy-rates .rate-bead {
+  position:absolute;width:clamp(8px,2.1cqw,13px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,50%);pointer-events:none;opacity:0;
+  background:currentColor;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 14%,transparent)
+}
+#policy-rates .rate-plot svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.45;
+  stroke-linejoin:round;
+  overflow:visible;
+}
+#policy-rates [data-series=real] .rate-trace svg {stroke-width:3.6}
+#policy-rates [data-series=random] .rate-bead {border-radius:1px}
+#policy-rates [data-series=random] svg {stroke-dasharray:5 4}
+#policy-rates .rate-value {
+  position:absolute;
+  transform:translateX(-50%);
+  font-size:clamp(12px,3.2cqw,19px);
+  line-height:1;
+  letter-spacing:-.025em;
+  font-weight:550;
+  padding-bottom:clamp(9px,1.9cqw,13px);
+  padding-inline:.1em;white-space:nowrap;
+  background:linear-gradient(var(--lane-paper) 1em,transparent 1em);
+}
+#policy-rates [data-series=real] .rate-value {font-size:clamp(15px,4.2cqw,25px);font-weight:650}
+#policy-rates .rate-value::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:clamp(8px,1.9cqw,12px);
+  aspect-ratio:1;
+  box-sizing:border-box;
+  transform:translate(-50%,50%);
+  border:2px solid currentColor;
+  background:currentColor;
+  border-radius:50%;
+}
+#policy-rates.training-plot [data-series=real] [data-round-point="1"] {
+  padding-bottom:clamp(16px,3.7cqw,25px)
+}
+#policy-rates.training-plot [data-series=real] [data-round-point="3"] {
+  font-size:clamp(24px,6.2cqw,41px);letter-spacing:-.046em
+}
+#policy-rates [data-series=real] [data-round-point="3"]::after {
+  width:clamp(12px,2.74cqw,18px);border:2px solid var(--lane-paper);
+  box-shadow:0 0 0 3px color-mix(in srgb,currentColor 24%,transparent)
+}
+#policy-rates [data-series=clean] .rate-value::after {background:var(--lane-paper)}
+#policy-rates [data-series=random] .rate-value::after {border-radius:1px}
+#policy-rates .subdued {opacity:.66}
+#policy-rates :is(.rate-key:hover,.rate-key[aria-pressed=true]) {text-decoration:underline;text-underline-offset:.2em}
+#policy-rates[data-focus="1"] [data-round-point="1"]::after,
+#policy-rates[data-focus="2"] [data-round-point="2"]::after,
+#policy-rates[data-focus="3"] [data-round-point="3"]::after {
+  box-shadow:0 0 0 5px color-mix(in srgb,currentColor 16%,transparent);
+}
+#policy-rates[data-focus="1"] .rate-stages :nth-child(2),
+#policy-rates[data-focus="2"] .rate-stages :nth-child(3),
+#policy-rates[data-focus="3"] .rate-stages :nth-child(4) {color:#17614f;text-decoration:underline;text-underline-offset:.35em}
+@media (prefers-reduced-motion:no-preference) {
+  #policy-rates .rate-lane {transition:opacity .16s}
+}
+
+.result-plot #policy-rates .rate-change {display:none}
+.result-plot #policy-rates .rate-lane {height:clamp(76px,13cqw,97px)}
+.result-plot #policy-rates [data-series=real] .rate-change {
+  font-size:clamp(21px,5.45cqw,37px);font-weight:640;letter-spacing:-.044em;color:var(--series)
+}
+#policy-rates .rate-replay {
+  display:flex;gap:.4em;align-items:center;justify-self:start;min-height:36px;
+  padding:0;background:none;border:0;cursor:pointer;color:var(--muted,#615c55);
+  font:500 clamp(12px,2.64cqw,16px)/1.2 var(--sans);letter-spacing:-.01em
+}
+#policy-rates .rate-replay svg {width:1.13em;height:1.13em;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#policy-rates .rate-replay:is(:hover,:focus-visible) {color:#17614f;text-decoration:underline;text-underline-offset:.2em}
+#policy-rates .rate-plot {margin:27px 0 10px}
+.result-plot #policy-rates .rate-stages {height:42px}

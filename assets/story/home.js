@@ -14,9 +14,9 @@
   };
   const tasks = [
     {id:'peg',name:'Peg insertion',camera:2,cues:[4,4.1],
-     notes:['The gripper picks up the peg on the first try and seats it in the socket.',
-            'The peg stays on the table. The gripper reopens, realigns and seats it in the socket.'],
-     pair:['The first grasp lifts the peg.','The fingers close on air, then realign and try again.']},
+     notes:['The gripper picks up the wooden cylinder and lowers it into the hole.',
+            'The cylinder stays on the table. The gripper reopens, realigns and inserts it.'],
+     pair:['The first grasp lifts the cylinder.','The fingers close on air, then realign and try again.']},
     {id:'headphones',name:'Headphones',camera:2,recoveryCamera:1,cues:[4.7,3.5],
      notes:['The robot lifts the headphones and lowers the headband onto the stand.',
             'The headphones slip back onto the table. The robot adjusts its grip and lifts them again.'],
@@ -46,8 +46,13 @@
   const ctx=wall.getContext('2d',{alpha:false}),wallToggle=$('#wall-toggle');
   const spots=all('.spotlights button');
   const tiles=spots.map(b=>$('canvas',b).getContext('2d',{alpha:false}));
-  const cropRects=[[0,1200,384,240],[384,1200,384,240],[768,1200,384,240],[1152,1200,384,240],[1536,1200,384,240],[0,1440,320,240],[320,1440,320,240],[640,1440,320,240],[960,1440,320,240],[1280,1440,320,240],[1600,1440,320,240],[0,1680,320,240],[320,1680,320,240],[640,1680,320,240],[960,1680,320,240],[1280,1680,320,240],[1600,1680,320,240]];
-  const simCells=[0,6,24,33,35,39,41,50,51,52,56,58,59,61,67,68,73,75,78,80,83,87,92,96],realCells=[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,34,36,37,38,40,42,43,44,45,46,47,48,49,53,54,55,57,60,62,63,64,65,66,69,70,71,72,74,76,77,79,81,82,84,85,86,88,89,90,91,93,94,95,97,98,99];
+  const cell=id=>[(id%10)*192,Math.floor(id/10)*120,192,120];
+  const cropRects=spots.map(b=>{
+    if(b.hasAttribute('data-sim'))return [0,1440,320,240];
+    if(b.hasAttribute('data-cell'))return cell(Number(b.dataset.cell));
+    return [384*Number(b.dataset.pair),1200,384,240];
+  });
+  const realCells=[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,34,36,37,38,40,42,43,44,45,46,47,48,49,53,54,55,57,60,62,63,64,65,66,69,70,71,72,74,76,77,79,81,82,84,85,86,88,89,90,91,93,94,95,97,98,99];
   const buffer=document.createElement('canvas');
   buffer.width=1920;buffer.height=1920;
   const source=buffer.getContext('2d',{alpha:false});
@@ -63,15 +68,16 @@
       frames.push([Math.round(w*x/100-W/2),Math.round(h*y/100-H/2),Math.round(W),Math.round(H)]);
     };
     const pair=(x,y,width,height)=>{slot(x,y,width,height);slot(100-x,y,width,height);};
-    // The first five are filmed runs. Keep all 12 simulator choices accessible.
+    // Keep the five named tasks in their larger slots on every layout.
     if(phone){
-      pair(17.2,16.7,29.6,10.6);
-      pair(17.2,81.2,29.6,11.7);
-      slot(50,16.7,29.6,10.6);
-      for(const x of [9.6,25.8,42])pair(x,26.9,14.45,7.15);
-      pair(42,81.2,14.45,8.65);
-      pair(19.5,93.2,14.25,7.7);
-      pair(35.5,93.2,14.25,7.7);
+      // Leave a clear band for the paper title immediately below the player.
+      pair(17.2,16.1,29.6,9.9);
+      pair(17.2,85.1,29.6,10.1);
+      slot(50,16.1,29.6,9.9);
+      for(const x of [9.6,25.8,42])pair(x,25.2,14.45,6.4);
+      pair(42,85.1,14.45,8.25);
+      pair(19.5,95,14.25,7.4);
+      pair(35.5,95,14.25,7.4);
     }else if(portrait){
       pair(15.1,25.5,25.3,12.6);
       pair(15.1,82.9,24.2,11.3);
@@ -104,8 +110,7 @@
     const scale=Math.min(devicePixelRatio||1,1.7,Math.max(.6,2350/w));
     wall.width=Math.round(w*scale);wall.height=Math.round(h*scale);
     const cw=w/cols,ch=h/rows,gutter=w<=700?1.4:2;
-    // Distribute both kinds of trials across every edge, including narrow
-    // portrait screens. All available camera views are used in the background.
+    // Only the single foreground block-stacking tile uses a simulation.
     const boxes=[];
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
       const x=c*cw,y=r*ch;
@@ -113,14 +118,7 @@
       const x0=Math.round(x*scale),y0=Math.round(y*scale);
       boxes.push([x0,y0,Math.round((x+cw-gutter)*scale)-x0,Math.round((y+ch-gutter)*scale)-y0]);
     }
-    rects=[];
-    const fraction=Math.min(.54,(boxes.length-realCells.length)/boxes.length);
-    let s=0,r=0;
-    for(let i=0;i<boxes.length;i++){
-      const isSim=Math.floor((i+1)*fraction)>Math.floor(i*fraction);
-      const id=isSim?simCells[(s++*17)%simCells.length]:realCells[(r++*31)%realCells.length];
-      rects.push([id%10*192,Math.floor(id/10)*120,192,120,...boxes[i]]);
-    }
+    rects=boxes.map((box,i)=>[...cell(realCells[(i*31)%realCells.length]),...box]);
     slots.forEach(([left,top,width,height],i)=>{
       Object.assign(spots[i].style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
       tiles[i].canvas.width=Math.round(width*scale);tiles[i].canvas.height=Math.round(height*scale);
@@ -406,7 +404,7 @@
   window.addEventListener('pointerup',releaseSeek);
   window.addEventListener('pointercancel',releaseSeek);
   seek.addEventListener('blur',releaseSeek);
-  all('[data-pair]').forEach((b,i)=>b.onclick=()=>openPair(i));
+  all('[data-pair]').forEach(b=>b.onclick=()=>openPair(Number(b.dataset.pair)));
   $('#compare-task').onclick=()=>openPair(taskIndex);
   all('[data-move]').forEach(b=>b.onclick=()=>openPair(pairIndex+Number(b.dataset.move)));
   pair.onclose=()=>{if(pair.open)return;generation++;wantsPair=false;dragging=false;pauseClips();};
@@ -454,7 +452,7 @@
     e.preventDefault();
     if(location.hash!==a.hash)history.pushState(null,'',a.hash);
     if(!e.detail){
-      const first=a.hash==='#top'?$('.bar .brand'):a.hash==='#method'?$('.steps button'):demoButtons.children[taskIndex];
+      const first=a.hash==='#top'?$('.bar .brand'):a.hash==='#method'?$('#method [data-chapter]'):demoButtons.children[taskIndex];
       first.focus({preventScroll:true});
     }
     go($(a.hash).offsetTop);

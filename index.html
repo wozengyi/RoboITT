@@ -10,16 +10,17 @@
   <link rel="preload" as="image" href="assets/story/wall-tasks.jpg" fetchpriority="high">
   <link rel="preload" href="assets/fonts/normal-400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/italic-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/story/site.css">
-  <link rel="stylesheet" href="assets/story/story.css?v=bd59215cf0">
-  <script defer src="assets/story/real-trials.js"></script>
+  <link rel="stylesheet" href="assets/story/site.css?v=73937b8923">
+  <link rel="stylesheet" href="assets/story/story.css?v=8b8e534edc">
   <script defer src="assets/story/simulations.js"></script>
   <script defer src="assets/observations.js"></script>
-  <script defer src="assets/story/replays/index.js?v=62793e6de7"></script>
-  <script defer src="assets/story/home.js?v=3e4ee225d3"></script>
-  <script defer src="assets/story/story.js?v=e72f1f91e6"></script>
+  <script defer src="assets/story/home.js?v=31406b820d"></script>
+  <link id="rates-style" rel="stylesheet" href="assets/story/rates.css?v=b20b116c3f">
+  <link rel="stylesheet" href="assets/story/method.css?v=f4f5aae1b7">
+  <script type="module" src="assets/story/method.js?v=c984058ae1"></script>
+  <script defer src="assets/story/story.js?v=ea58bf63de"></script>
   <link rel="stylesheet" href="assets/deck/deck.css?v=7ec386e4d5">
-  <link rel="stylesheet" href="assets/deck/center.css?v=8c5bb6678a">
+  <link rel="stylesheet" href="assets/deck/center.css?v=f435925b2f">
   <script defer src="assets/deck/deck.js?v=82b07e308e"></script>
   <script defer src="assets/deck/credits.js?v=2d92ef1a46"></script>
 </head>
@@ -85,41 +86,41 @@
         <button data-pair="4" aria-label="Cassette player, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><span>Cassette player</span><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="stack_blocks_three" data-view="1" title="RoboTwin · Stack blocks" aria-label="RoboTwin simulation, stack blocks, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Blocks</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-sim="stack_blocks_three" title="RoboTwin · Stack blocks" aria-label="RoboTwin · Stack blocks, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="place_bread_basket" data-view="0" title="RoboTwin · Bread basket" aria-label="RoboTwin simulation, bread basket, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Basket</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="55" data-pair="3" title="Drawer retrieval" aria-label="Drawer retrieval, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="handover_mic" data-view="0" title="RoboTwin · Pass a microphone" aria-label="RoboTwin simulation, pass a microphone, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Mic</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="40" data-pair="0" title="Peg insertion" aria-label="Peg insertion, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="hanging_mug" data-view="0" title="RoboTwin · Hang a mug" aria-label="RoboTwin simulation, hang a mug, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Mug</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="25" data-pair="3" title="Drawer retrieval" aria-label="Drawer retrieval, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="stack_bowls_two" data-view="0" title="RoboTwin · Stack bowls" aria-label="RoboTwin simulation, stack bowls, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Bowls</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="12" data-pair="1" title="Headphones" aria-label="Headphones, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="click_bell" data-view="0" title="RoboTwin · Ring a bell" aria-label="RoboTwin simulation, ring a bell, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Bell</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="63" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="stamp_seal" data-view="0" title="RoboTwin · Stamp a seal" aria-label="RoboTwin simulation, stamp a seal, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Stamp</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="42" data-pair="0" title="Peg insertion" aria-label="Peg insertion, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="place_bread_skillet" data-view="0" title="RoboTwin · Bread in skillet" aria-label="RoboTwin simulation, bread in skillet, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Skillet</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="32" data-pair="4" title="Cassette player" aria-label="Cassette player, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="place_phone_stand" data-view="0" title="RoboTwin · Phone stand" aria-label="RoboTwin simulation, phone stand, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Phone</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="81" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="rotate_qrcode" data-view="0" title="RoboTwin · Rotate a QR sign" aria-label="RoboTwin simulation, rotate a qr sign, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>QR sign</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="54" data-pair="1" title="Headphones" aria-label="Headphones, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="scan_object" data-view="0" title="RoboTwin · Scan an object" aria-label="RoboTwin simulation, scan an object, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Scan</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="77" data-pair="4" title="Cassette player" aria-label="Cassette player, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button data-sim="turn_switch" data-view="0" title="RoboTwin · Toggle switch" aria-label="RoboTwin simulation, toggle switch, compare the frozen policy and expert planner" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><span>Switch</span><i><svg><use href="#plus"/></svg></i>
+        <button class="wall-angle" data-cell="34" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
       </div>
 <section id="cassette" aria-label="Project soundtrack" class="deck-section">
@@ -182,7 +183,6 @@
     <audio id="stereo" preload="auto" src="assets/deck/Groove.mp3"></audio>
   </div>
 </section>
-      <p class="hint"><svg aria-hidden="true"><use href="#plus"/></svg> Select a clip to compare paired runs</p>
       <div class="hero-foot">
         <button id="wall-toggle" class="round transport" aria-label="Pause video wall" title="Pause video wall"><svg><use href="#pause"/></svg></button>
         <a class="down" href="#paper-credits" aria-label="See authors and paper overview"><svg><use href="#down"/></svg></a>
@@ -190,6 +190,7 @@
       <noscript><a class="static-link" href="research.html">Watch the demonstrations</a></noscript>
     </section>
 
+      <p id="paper-subtitle">Learning from Replayed Robot Failures<br>via <em class="early-takeover">Proactive</em> and <em class="late-takeover">Reactive</em> Takeovers</p>
     <canvas id="staff" aria-hidden="true"></canvas>
     </div>
     <div id="paper-credits" role="group" aria-label="Paper details">
@@ -197,7 +198,6 @@
         <span class="byline-row"><span>Zengyi Wo<sup>1,2</sup></span> <span>Yukang Cao<sup>2,†</sup></span> <span>Shiyu Zhang<sup>1</sup></span> <span>Zeyu Lou<sup>1,2</sup></span> <span>Chengjing Yuan<sup>2</sup></span></span>
         <span class="byline-row"><span>Wende Tan<sup>3,†</sup></span> <span>ZY Cui<sup>1</sup></span> <span>Jingkang Yang<sup>2</sup></span> <span>Liang Wang<sup>4</sup></span> <span>Chenyang Si<sup>1,2,†</sup></span></span>
       </div>
-      <p id="paper-subtitle">Learning from Replayed Robot Failures<br>via <em class="early-takeover">Proactive</em> and <em class="late-takeover">Reactive</em> Takeovers</p>
       <div id="paper-orgs" role="group" aria-label="Affiliations">
         <a class="org-nju" href="https://www.nju.edu.cn/en/" target="_blank" rel="noopener" aria-label="1. Nanjing University" title="Nanjing University"><sup>1</sup><img src="assets/story/identity/nju.png" width="829" height="203" alt="Nanjing University"></a>
         <a class="org-action" href="https://www.action-intelligence.ai/" target="_blank" rel="noopener" aria-label="2. Action Intelligence" title="Action Intelligence"><sup>2</sup><img src="assets/story/identity/action.svg" width="762" height="163" alt="Action Intelligence"></a>
@@ -241,252 +241,101 @@
       </figure>
     </section>
 
-    <section class="method" id="method" aria-label="How RoboITT works">
-      <div class="pin">
-        <div class="story-shell">
-          <header class="scene-head">
-            <div class="source-label">
-              <div class="trace-kicker"><b id="agent-id">Agent 01</b></div>
-              <h2>
-                <label id="real-name-slot" class="choose trial-name">
-                  <span id="trial-name">Peg insertion</span>
-                  <svg aria-hidden="true"><use href="#chevron"/></svg>
-                  <select id="trial-picker" aria-label="Choose a robot task">
-                    <optgroup label="Real robot">
-                    <option value="peg">Peg insertion</option>
-                    <option value="guaerji">Headphones</option>
-                    <option value="jimu">Building blocks</option>
-                    <option value="retrieve">Drawer retrieval</option>
-                    <option value="cidaiji">Cassette player</option>
-                    </optgroup>
-                    <optgroup label="RoboTwin">
-                      <option value="stack_blocks_three">Stack blocks</option>
-                      <option value="place_bread_basket">Bread basket</option>
-                      <option value="handover_mic">Pass a microphone</option>
-                      <option value="hanging_mug">Hang a mug</option>
-                      <option value="stack_bowls_two">Stack bowls</option>
-                      <option value="click_bell">Ring a bell</option>
-                      <option value="stamp_seal">Stamp a seal</option>
-                      <option value="place_bread_skillet">Bread in skillet</option>
-                      <option value="place_phone_stand">Phone stand</option>
-                      <option value="rotate_qrcode">Rotate a QR sign</option>
-                      <option value="scan_object">Scan an object</option>
-                      <option value="turn_switch">Toggle switch</option>
-                    </optgroup>
-                  </select>
-                </label>
-              </h2>
-            </div>
-            <nav class="steps" aria-label="Four agents and the replay system">
-              <button data-stage="0" aria-current="step" aria-label="Failure Attribution Agent"><b><span>01</span>Attribution</b><small></small></button>
-              <button id="replay-step" aria-label="Replay the recorded actions"><b>Replay</b><small></small></button>
-              <button data-stage="1" aria-label="Takeover Selection Agent"><b><span>02</span>Takeover</b><small></small></button>
-              <button data-stage="2" aria-label="Repair Agent"><b><span>03</span>Repair</b><small></small></button>
-              <button data-stage="3" aria-label="Data Quality Control Agent"><b><span>04</span><span class="qc-long">Data </span>Cleaning</b><small></small></button>
-            </nav>
-            <div id="trace-inspector" aria-label="Trajectory tools" role="group" hidden>
-              <label><span>Arm</span><span class="choose"><select id="arm" aria-label="Arm for path and curves"><option value="left">Left</option><option value="right">Right</option></select><svg><use href="#chevron"/></svg></span></label>
-              <label><span>Signals</span><span class="choose"><select id="signal" aria-label="Displayed signals">
-                <option value="motion">Motion</option><option value="position">X / Y / Z</option><option value="velocity">Velocity</option>
-              </select><svg><use href="#chevron"/></svg></span></label>
-              <label><span>Replay</span><span class="choose"><select id="interval" aria-label="Replay a recorded interval"></select><svg><use href="#chevron"/></svg></span></label>
-            </div>
-          </header>
-          <div class="stage">
-            <div class="views">
-              <div class="trace-film">
-                <div class="camera-pixels">
-                <div class="evidence-box" id="focus-region" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><span></span></div>
-                <video id="trace-video" aria-describedby="scene-title" playsinline muted preload="none" width="1280" height="480" poster="assets/story/replays/source46.jpg" aria-label="Head and wrist cameras in one recording"></video>
+    <section class="peg-story" id="method" aria-labelledby="peg-title">
+      <div class="page-width">
+        <header class="peg-heading">
+          <h2 id="peg-title">From a missed grasp to training data</h2>
+        </header>
+        <div class="peg-layout">
+          <div class="peg-steps" role="group" aria-label="Jump to a step">
+            <button data-chapter="0" data-short="Find error"><b>01</b><span>Find the error</span><small>The gripper lifts without the cylinder.</small></button>
+            <button data-chapter="1" data-short="Replay"><b>02</b><span>Choose when to intervene</span><small>Replay the attempt up to the takeover.</small></button>
+            <button data-chapter="2" data-short="Repair"><b>03</b><span>Correct the motion</span><small>Recover after the miss or steer clear of it.</small></button>
+            <button data-chapter="3" data-short="Train"><b>04</b><span>Select training data</span><small>Keep verified parts of both corrections.</small></button>
+          </div>
+          <figure class="peg-film">
+            <div class="peg-board">
+              <div class="peg-key" id="peg-key" aria-hidden="true"><span>Robot</span><span>Miss</span><span>Operator</span></div>
+              <div class="peg-frame">
+                <canvas id="peg-scene" role="img" aria-label="3D illustration of cylinder insertion. Green shows the robot’s approach, dashed red the miss, and blue the two operator corrections. Drag to rotate the view."></canvas>
+                <svg id="peg-guides" aria-hidden="true" viewBox="0 0 900 480" preserveAspectRatio="none">
+                  <path stroke="var(--miss)"/><path stroke="var(--expert)"/><path stroke="#137c9e"/>
+                </svg>
+                <div id="peg-export" aria-hidden="true">
+                  <strong>Training demonstrations</strong>
+                  <div><span>Align</span><span>Grasp</span><span>Insert</span></div>
                 </div>
-                <span>Head</span><span id="wrist">Left wrist</span>
-                <button id="lens-switch" type="button" hidden>Head</button>
-                <button type="button" id="camera-fit" aria-label="Enlarge both cameras" title="Enlarge both cameras" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+                <button data-clip="miss" aria-label="Watch real footage of the missed grasp" aria-haspopup="dialog" hidden><svg><use href="#play"/></svg>Miss</button>
+                <button data-clip="reactive" aria-label="Watch real footage of the reactive takeover" aria-haspopup="dialog" hidden><svg><use href="#play"/></svg>Reactive</button>
+                <button data-clip="proactive" aria-label="Watch real footage of the proactive takeover" aria-haspopup="dialog" hidden><svg><use href="#play"/></svg>Proactive</button>
               </div>
-              <div class="path-view">
-                <div class="path-top">
-                  <span id="path-name">Left arm</span>
-                  <div role="group" aria-label="Tool path projection">
-                    <button data-projection="3d" aria-pressed="true">3D</button>
-                    <button data-projection="xy" aria-pressed="false">XY</button>
-                    <button data-projection="xz" aria-pressed="false">XZ</button>
-                  </div>
-                </div>
-                <canvas id="path-canvas" width="512" height="384" tabindex="0" role="img" aria-label="Recorded tool path. Drag to rotate or use the arrow keys." title="Drag to rotate the 3D path. Double-click to reset."></canvas>
-                <button type="button" id="reset-path" aria-label="Reset 3D view" title="Reset 3D view" hidden><svg><use href="#rewind"/></svg></button>
-                <span class="path-measure" aria-hidden="true"></span>
-              </div>
+              <p id="peg-caption" aria-live="polite"></p>
             </div>
-            <div class="trace-tools">
-              <div class="transport-bar">
-                <button id="frame-prev" aria-label="Previous frame" title="Previous frame (←)"><svg><use href="#one-back"/></svg></button>
-                <button id="trace-toggle" aria-label="Play recording" class="round" title="Play recording (Space)"><svg><use href="#play"/></svg></button>
-                <button id="frame-next" aria-label="Next frame" title="Next frame (→)"><svg><use href="#one-next"/></svg></button>
-              </div>
-              <time id="trace-time" title="Time within the clip"><span>0:00.00</span><span id="trace-duration"></span></time>
-              <output id="source-frame" title="Position in the recording"></output>
-              <div class="trace-options">
-                <label id="branch-in-trace" class="choose" hidden>
-                  <span id="trace-track-label"></span><svg aria-hidden="true"><use href="#chevron"/></svg>
-                  <select id="trace-role" aria-label="Handoff timing"><option value="0">Proactive</option><option value="1">Reactive</option></select>
-                </label>
-                <label class="choose rate">
-                  <select id="trace-rate" aria-label="Playback speed" title="Playback speed">
-                    <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option>
-                  </select><svg><use href="#chevron"/></svg>
-                </label>
-                <div class="trace-zoom" role="group" aria-label="Time scale"><button id="zoom-out" aria-label="Zoom out on curves" title="Zoom out on curves"><svg><use href="#less"/></svg></button><button id="scale-reset" title="Fit recording" aria-label="Fit entire recording">Fit</button><button id="zoom-in" aria-label="Zoom in on curves" title="Zoom in on curves"><svg><use href="#plus"/></svg></button></div>
-                <button id="inspect-stage" aria-label="Inspect this recording" aria-controls="trace-inspector" aria-expanded="false"><svg><use href="#sliders"/></svg><span>Inspect</span></button>
-              </div>
-            </div>
-            <div class="pipeline" role="group" aria-label="Synchronized signals, control and training intervals">
-              <div class="trace-labels">
-                <div class="read-channel"><span></span><output></output></div>
-                <div class="read-channel"><span></span><output></output></div>
-                <div class="read-channel"><span></span><output></output></div>
-                <div class="read-band"><span>Control</span><output id="frame-state"></output></div>
-                <div class="read-band"><span>Training</span><output id="keep-state"></output></div>
-                <span id="trace-unit">30 fps</span>
-              </div>
-              <div class="trace-track">
-                <div class="plot-lines"><canvas id="wave" width="1100" height="250" aria-hidden="true"></canvas></div>
-                <div id="control-band" class="bar-row" aria-label="Controller intervals"></div>
-                <div id="frame-mask" class="bar-row" aria-label="Training intervals"></div>
-                <div id="axis-times"></div>
-                <div class="event-pins"></div>
-                <div class="head-cursor" aria-hidden="true"><i></i><i></i><i></i></div>
-                <div class="hover-guide" aria-hidden="true" hidden><span></span></div>
-                <input type="range" id="trace-seek" aria-label="Scrub all views and signals together" min="0" max="638" step="1" value="0">
-              </div>
-            </div>
-          </div>
-          <section id="replay-guide" aria-label="Replay the recorded actions to the selected handoff" hidden>
-            <div class="guide-toolbar">
-              <nav id="guide-steps" aria-label="Replay stages">
-                <button data-guide="0">First frame</button>
-                <svg><use href="#right"/></svg>
-                <button data-guide="1">Align</button>
-                <svg><use href="#right"/></svg>
-                <button data-guide="2">Replay</button>
-                <svg><use href="#right"/></svg>
-                <button data-guide="3">Check</button>
-              </nav>
-              <div class="timing" id="guide-branch" role="group" aria-label="Select handoff timing">
-                <button data-track="0">Proactive</button><button data-track="1">Reactive</button>
-              </div>
-            </div>
-            <div class="guide-views">
-              <video hidden id="guide-video" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
-              <figure><figcaption><span>Left camera</span><small></small></figcaption>
-                <div class="guide-pane"><canvas width="960" height="720" aria-label="Left head camera"></canvas></div>
-              </figure>
-              <figure><figcaption><span>Right camera</span><small></small></figcaption>
-                <div class="guide-pane"><canvas width="960" height="720" aria-label="Right head camera"></canvas></div>
-              </figure>
-            </div>
-            <div class="guide-tools">
-              <button id="guide-play" class="round" aria-label="Play replay"><svg><use href="#play"/></svg></button>
-              <button id="guide-restart" type="button" title="Start from frame zero" aria-label="Restart replay"><svg><use href="#rewind"/></svg></button>
-              <output id="guide-clock">F0</output>
-              <div class="guide-track"><input id="guide-pos" type="range" aria-label="Scrub recorded actions" min="0" max="241" step="1" value="0"><i></i><i></i></div>
-              <button id="guide-end" class="textlink">F241 <svg><use href="#right"/></svg></button>
-            </div>
-          </section>
-          <div id="guide-footer" hidden>
-            <div class="guide-meter"><span></span><span></span><span></span><span></span></div>
-            <div id="guide-explain" aria-live="polite"></div>
-            <button class="textlink" id="guide-next">Takeover <svg><use href="#right"/></svg></button>
-          </div>
-          <section id="repair-simulation" aria-label="Compare two controllers from the same simulated state" hidden>
-        <div id="sim-home">
-          <div id="sim-player">
-            <div class="sim-nav">
-              <label class="choose" id="sim-modal-picker"><select id="sim-select" aria-label="Simulation task"></select><svg><use href="#chevron"/></svg></label>
-              <div class="timing" role="group" aria-label="Choose a simulated takeover">
-                <button data-side="0" aria-pressed="false">Proactive</button>
-                <button data-side="1" aria-pressed="true">Reactive</button>
-              </div>
-            </div>
-            <div class="compare-view">
-              <video playsinline muted preload="none" id="sim-video" width="1180" height="442" aria-hidden="true"></video>
-              <figure><figcaption>Frozen policy</figcaption><canvas width="590" height="442" aria-label="Frozen policy from the selected state"></canvas><span class="result-label"></span></figure>
-              <figure><figcaption>Expert planner</figcaption><canvas width="590" height="442" aria-label="Expert planner from the same state"></canvas><span class="result-label"></span></figure>
-            </div>
-            <div class="sim-tools">
-              <button id="sim-toggle" class="round" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
-              <time id="sim-time"></time>
-              <div class="sim-ruler"><input id="sim-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek both simulations"><i></i></div>
-              <button id="sim-cue" class="textlink">Takeover <svg><use href="#right"/></svg></button>
-            </div>
-            <div id="qc-comparison" aria-label="Actions retained for training" hidden>
-              <span id="prefix-count"></span>
-              <div class="qc-lane"><span>Policy</span><div class="qc-band"><svg viewBox="0 0 1000 32" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><output></output></div>
-              <div class="qc-lane"><span>Planner</span><div class="qc-band"><svg viewBox="0 0 1000 32" aria-hidden="true" preserveAspectRatio="none"><path/></svg></div><output></output></div>
-            </div>
-            <div class="sim-info"><span id="sim-record"></span><span id="sim-caption"></span></div>
-          </div>
-        </div>
-          </section>
-          <div id="sim-footer" hidden>
-        <div class="sim-links">
-          <button class="textlink" id="inspect-retry" data-lab="replay">Review <svg><use href="#external"/></svg></button>
-          <button class="textlink" data-lab="robotwin">Planner <svg><use href="#external"/></svg></button>
-          <button class="textlink" id="inspect-qc" data-lab="cleaning">QC <svg><use href="#external"/></svg></button>
-        </div>
-            <button id="sim-next" class="textlink"><span id="sim-next-label">Cleaning</span><svg><use href="#right"/></svg></button>
-          </div>
-          <div class="story-foot">
-            <div class="trace-progress">
-              <span>Scroll <svg><use href="#down"/></svg></span>
-              <div id="trace-stops" role="group" aria-label="Recorded moments"></div>
-            </div>
-            <div class="scene-line" aria-live="polite" aria-atomic="true">
-              <button id="replay-beat" aria-label="Replay the current moment" title="Replay the current moment"><svg><use href="#rewind"/></svg></button>
-              <span id="scene-title"></span>
-            </div>
-            <div id="clean-flow" role="group" aria-label="Training frames. Select a stage to replay it." hidden>
-              <button data-view-range="all"><output></output><span>Raw</span></button>
-              <svg aria-hidden="true"><use href="#right"/></svg>
-              <button data-view-range="human"><output></output><span>Human</span></button>
-              <i aria-hidden="true">−</i>
-              <button data-view-range="cut"><output></output><span>Flagged</span></button>
-              <i aria-hidden="true">−</i>
-              <button data-view-range="trim"><output></output><span>Trimmed</span></button>
-              <i aria-hidden="true">=</i>
-              <button data-view-range="kept"><output></output><span>Kept</span></button>
-            </div>
-            <button class="next-step"><span>Next</span><svg><use href="#right"/></svg></button>
-          </div>
+            <figcaption class="peg-controls">
+              <button class="round" id="peg-play" aria-label="Play illustration"><svg><use href="#play"/></svg></button>
+              <input id="peg-clock" type="range" value="0" min="0" max="32" step="0.01" aria-label="Illustration timeline">
+              <time id="peg-seconds"></time>
+              <button id="peg-again" aria-label="Replay illustration"><svg><use href="#rewind"/></svg></button>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
+    <dialog id="peg-camera" aria-labelledby="peg-camera-title">
+      <div class="modal-content">
+        <header class="modal-top"><h2 id="peg-camera-title"></h2><button class="close round" aria-label="Close recording" autofocus><svg><use href="#close"/></svg></button></header>
+        <video controls muted playsinline preload="none" width="800" height="450"></video>
+        <p>Real robot <span>·</span> Cylinder insertion</p>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="training-data">
+      {"items": [
+        {"key": "peg", "name": "Peg insertion", "label": "Peg", "rates": [5, 55, 85], "outcomes": ["Failure", "Success", "Success"]},
+        {"key": "headphones", "name": "Headphones", "label": "Headphones", "rates": [35, 85, 90], "outcomes": ["Failure", "Success", "Success"]},
+        {"key": "blocks", "name": "Building blocks", "label": "Blocks", "rates": [10, 60, 80], "outcomes": ["Failure", "Failure", "Success"]},
+        {"key": "drawer", "name": "Drawer retrieval", "label": "Drawer", "rates": [10, 65, 80], "outcomes": ["Failure", "Failure", "Success"]},
+        {"key": "cassette", "name": "Cassette player", "label": "Cassette", "rates": [10, 70, 85], "outcomes": ["Failure", "Success", "Success"]}
+      ], "starts": [10, 90, 172], "trials": 20, "series": [
+        {"key": "real", "label": "Real robot", "values": [14, 67, 84]},
+        {"key": "clean", "label": "Sim · Clean", "values": [70.68, 80.16, 83.28]},
+        {"key": "random", "label": "Sim · Random", "values": [43.74, 53.08, 57.14]}
+      ]}
+    </script>
     <section id="iterations" class="learning page-width" aria-labelledby="learning-title">
       <div class="sim-heading">
         <div><h2 id="learning-title">What changes after training?</h2></div>
-        <p>Each update combines the original demonstrations with all verified corrections so far. The new policy’s failures start the next round.</p>
+        <p>After two rounds of training on verified corrections, mean success across five real-world tasks rose from <strong>14% to 84%</strong>.</p>
       </div>
-      <div class="training-pair" data-view="five">
+      <div class="training-pair" data-view="task">
         <div class="training-example">
           <div class="rounds-top">
             <label class="choose"><select id="round-select" aria-label="Choose a training comparison"></select><svg><use href="#chevron"/></svg></label>
             <span id="round-condition"></span>
             <button data-round="0" aria-pressed="true" aria-controls="round-video" title="View all three rounds"><svg><use href="#compare"/></svg>All runs</button>
           </div>
-          <div id="real-names" aria-label="Real robot tasks"></div>
+          <div id="real-names" role="group"></div>
           <div class="policy-row" hidden role="group" aria-label="Focus on one policy">
             <button data-round="1">Base <span></span></button>
             <button data-round="2">Round 1 <span></span></button>
             <button data-round="3">Round 2 <span></span></button>
           </div>
           <div id="round-stage">
-            <video id="round-video" playsinline muted preload="none" aria-label="Policy comparison in the same scene" aria-describedby="round-foot" poster="assets/story/real-updates/five.jpg?v=tree-14"></video>
+            <div class="round-film">
+              <div class="film-rows" aria-hidden="true"><span>Base</span><span>Round 1</span><span>Round 2</span></div>
+              <video id="round-video" playsinline muted preload="none" aria-label="Policy comparison across training rounds" aria-describedby="round-foot" poster="assets/story/real-updates/peg.jpg"></video>
+            </div>
             <div class="round-transport">
               <button type="button" class="round" id="round-toggle" aria-label="Play policy comparison"><svg><use href="#play"/></svg></button>
               <time id="round-clock"></time>
               <input id="round-position" type="range" aria-label="Seek policy comparison" min="0" max="1000" step="1" value="0">
               <button type="button" id="round-expand" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
             </div>
+          </div>
+          <div id="task-counts" hidden>
+            <div class="count-heading">Task success rate <span>20 trials per policy</span></div>
+            <div class="trial-bars"></div>
           </div>
           <p id="round-foot"></p>
         </div>
@@ -496,7 +345,7 @@
             <button class="textlink" data-lab="results">Full results <svg><use href="#external"/></svg></button>
           </div>
           <div class="training-plot" id="policy-rates" data-focus="0"></div>
-          <figcaption><span id="policy-context">5 real tasks · 20 trials per policy per task</span><span id="sim-context">50 RoboTwin tasks per setting</span></figcaption>
+          <figcaption>5 real tasks. 50 RoboTwin tasks per setting. Gains from Base to Round 2 are in percentage points (pp).</figcaption>
         </figure>
       </div>
     </section>
@@ -571,8 +420,27 @@
       <header class="modal-top">
         <h2>RoboTwin</h2><button class="close round" aria-label="Close simulation" autofocus><svg><use href="#close"/></svg></button>
       </header>
-      <div id="sim-portal"></div>
-      <button id="sim-more" class="textlink">View in Repair <svg><use href="#right"/></svg></button>
+      <div id="sim-player">
+            <div class="sim-nav">
+              <label class="choose" id="sim-modal-picker"><select id="sim-select" aria-label="Simulation task"></select><svg><use href="#chevron"/></svg></label>
+              <div class="timing" role="group" aria-label="Choose a simulated takeover">
+                <button data-side="0" aria-pressed="false">Proactive</button>
+                <button data-side="1" aria-pressed="true">Reactive</button>
+              </div>
+            </div>
+            <div class="compare-view">
+              <video playsinline muted preload="none" id="sim-video" width="1180" height="442" aria-hidden="true"></video>
+              <figure><figcaption>Frozen policy</figcaption><canvas width="590" height="442" aria-label="Frozen policy from the selected state"></canvas><span class="result-label"></span></figure>
+              <figure><figcaption>Expert planner</figcaption><canvas width="590" height="442" aria-label="Expert planner from the same state"></canvas><span class="result-label"></span></figure>
+            </div>
+            <div class="sim-tools">
+              <button id="sim-toggle" class="round" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
+              <time id="sim-time"></time>
+              <div class="sim-ruler"><input id="sim-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek both simulations"><i></i></div>
+              <button id="sim-cue" class="textlink">Takeover <svg><use href="#right"/></svg></button>
+            </div>
+            <div class="sim-info"><span id="sim-record"></span><span id="sim-caption"></span></div>
+          </div>
     </div>
   </dialog>
   <dialog id="map-modal" aria-label="Paper figure">

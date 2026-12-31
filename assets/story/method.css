@@ -1,0 +1,106 @@
+/* The peg illustration shares the overview's type, gutters and left rail. */
+.peg-story{
+  --robot:#237252;--miss:#bd3d32;--expert:#2869b3;
+  background:var(--paper);padding-block:var(--section-pad);
+  border-block:1px solid var(--rule);
+}
+.peg-heading,.peg-controls,.peg-key,.peg-frame button{display:flex;align-items:center}
+.peg-heading{justify-content:space-between;gap:12px;margin-bottom:var(--section-gap)}
+.peg-heading h2{font-size:var(--section-title);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+#peg-camera p{font-size:var(--section-body);color:var(--muted)}
+#peg-camera p span{margin:0 .22em}
+.peg-layout{display:grid;grid-template-columns:var(--rail);gap:var(--aisle);align-items:stretch}
+.peg-steps{display:grid;grid-template-rows:repeat(4,minmax(min-content,1fr));padding-bottom:57px}
+.peg-steps button{
+  display:grid;grid-template-columns:2.2em 1fr;align-content:center;position:relative;
+  padding:14px 0;text-align:left;color:#67645d;border-top:1px solid #cec8bc;
+}
+.peg-steps button:last-child{border-bottom:1px solid #cec8bc}
+.peg-steps button::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:0;background:var(--accent,var(--cool));transition:width .32s}
+.peg-steps button[aria-current]::before{width:100%}
+.peg-steps button:is(:hover,[aria-current]){color:var(--ink)}
+.peg-steps b{font-size:clamp(14px,1.08vw,17px);font-weight:600;letter-spacing:.02em;padding-top:.12em}
+.peg-steps button[aria-current] b{color:var(--accent,var(--cool))}
+.peg-steps span{font:400 clamp(23px,1.94vw,33px)/1.08 var(--serif);letter-spacing:-.023em}
+.peg-steps small{grid-column:2;margin-top:7px;font-size:clamp(15px,1.13vw,18px);line-height:1.42;text-wrap:pretty}
+.peg-film{min-width:0;align-self:center}
+.peg-board{border:1px solid #d2cdbf;border-radius:8px;background:radial-gradient(ellipse at 50% 35%,#fffef9 12%,#f9f8f3 80%,#f6f4ee);overflow:hidden}
+.peg-key{justify-content:center;gap:clamp(18px,2.4vw,40px);padding-top:15px;color:#494842;font-weight:530;font-size:clamp(14px,1.12vw,18px)}
+.peg-key span{display:flex;align-items:center;gap:.54em}
+.peg-key span::before{content:"";width:1.65em;border-top:3px solid var(--robot)}
+.peg-key span:nth-child(2)::before{border-top:dashed 3px var(--miss)}
+.peg-key span:last-child::before{border-color:var(--expert)}
+.peg-frame{position:relative;aspect-ratio:900/480}
+#peg-scene{width:100%;height:100%;cursor:grab;touch-action:pan-y;position:absolute;inset:0}
+#peg-scene:active{cursor:grabbing}
+#peg-guides,#peg-export{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#peg-guides{stroke-width:1.45;fill:none}
+#peg-export{opacity:0;text-align:center}
+#peg-export strong{display:block;font:400 clamp(22px,2.3vw,40px)/1.05 var(--serif);letter-spacing:-.03em}
+#peg-export div{position:absolute;inset:11% 3.25% auto 21.45%;display:grid;grid-template-columns:repeat(3,1fr);font-weight:550;font-size:clamp(14px,1.29vw,21px)}
+.peg-frame button[data-clip=proactive]{color:#136e8d}
+.peg-frame button[data-clip=proactive] svg{background:#177b9c}
+@media(max-width:610px){
+  #peg-export strong{font-size:clamp(17px,4.5vw,23px)}
+  #peg-export div{font-size:clamp(11px,3vw,16px);top:10%}
+  #peg-guides{stroke-width:2.5}
+}
+.peg-frame button{
+  position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);gap:.48em;min-height:34px;
+  font-size:clamp(14px,1.1vw,18px);font-weight:580;color:var(--expert);background:#fffef9;
+  padding:.25em .75em .25em .36em;border:1px solid color-mix(in srgb,currentColor 43%,transparent);
+  border-radius:30px;box-shadow:0 3px 7px #5048380e;
+}
+.peg-frame button[data-clip=miss]{color:var(--miss)}
+.peg-frame button svg{border-radius:50%;width:1.54em;height:1.54em;padding:.38em;color:#fff;background:var(--expert)}
+.peg-frame button[data-clip=miss] svg{background:var(--miss)}
+.peg-frame button:hover{box-shadow:0 3px 12px #51473921;border-color:currentColor}
+.peg-frame button::after{content:"";position:absolute;inset:-6px 0}
+#peg-caption{display:grid;place-items:center;min-height:3.65em;text-align:center;color:#282b2a;font-size:clamp(16px,1.3vw,22px);line-height:1.3;letter-spacing:-.01em;padding:.42em 1.2em;text-wrap:balance;background:#fffef966;border-top:1px solid #e2ddd1}
+.peg-controls{min-height:57px;gap:14px;font-size:clamp(14px,1vw,17px);padding-top:12px}
+#peg-play{width:40px;height:40px;background:var(--ink);color:var(--page);border:none;flex:none}
+#peg-play:hover{background:var(--cool)}
+#peg-clock{appearance:none;min-width:0;flex:1;cursor:pointer;margin:0;height:34px;background:linear-gradient(to right,var(--ink) var(--elapsed),#cec8bd var(--elapsed)) no-repeat center / 100% 3px}
+#peg-clock::-webkit-slider-thumb{appearance:none;background:var(--ink);width:13px;height:13px;border-radius:50%}
+#peg-clock::-moz-range-thumb{background:var(--ink);width:13px;height:13px;border:0;border-radius:50%}
+#peg-again{font-size:20px;padding:7px}
+#peg-seconds{font-variant-numeric:tabular-nums}
+#peg-camera{width:min(94vw,128dvh,1130px)}
+#peg-camera h2{font-size:var(--section-title)}
+#peg-camera video{width:100%;height:auto;border-radius:6px}
+#peg-camera p{text-align:center}
+@media(max-width:1100px){
+  .peg-layout{grid-template-columns:30fr 68fr;gap:3.4vw}
+  .peg-steps button{padding:10px 0;grid-template-columns:1.7em 1fr}
+  .peg-steps span{font-size:21px}
+  .peg-steps small{font-size:14px;margin-top:4px}
+  .peg-controls{gap:9px}
+}
+@media(max-width:900px){
+  .peg-heading{align-items:start;flex-direction:column;gap:7px}
+  .peg-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .peg-steps{grid-template:1fr/repeat(4,1fr);padding:0}
+  .peg-steps button{display:block;padding:10px 4px 0 0;place-content:start}
+  .peg-steps button:last-child{border-bottom:none}
+  .peg-steps small{display:none}
+  .peg-steps b{display:block;margin-bottom:3px}
+  .peg-steps span{display:block;font-size:clamp(16px,3.5vw,21px);text-wrap:balance}
+}
+@media(max-width:610px){
+  .peg-key{font-size:13px;gap:15px;padding:11px 0 10px}
+  .peg-frame button{font-size:12px;padding:2px 6px 2px 3px;gap:3px;min-height:27px}
+  .peg-controls{flex-wrap:wrap;gap:6px 11px}
+  #peg-caption{font-size:15px;min-height:4.85em;padding:.5em .6em}
+  .peg-steps span{display:none}
+  .peg-steps button::after{content:attr(data-short);font:400 clamp(16px,4.3vw,21px)/1.2 var(--serif);letter-spacing:-.015em}
+  .peg-steps b{font-size:13px}
+  #peg-camera p{font-size:14px}
+  #peg-camera h2{font-size:25px}
+}
+@media(max-width:400px){
+  .peg-steps button{padding-right:1px}
+  .peg-frame button{font-size:11px}
+  .peg-key{font-size:12px;gap:12px}
+  .peg-steps button::after{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.peg-steps button::before{transition:none}}

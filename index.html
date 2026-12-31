@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/story/story.css?v=8b8e534edc">
   <script defer src="assets/story/simulations.js"></script>
   <script defer src="assets/observations.js"></script>
-  <script defer src="assets/story/home.js?v=31406b820d"></script>
+  <script defer src="assets/story/home.js?v=dc0a6fa238"></script>
   <link id="rates-style" rel="stylesheet" href="assets/story/rates.css?v=b20b116c3f">
   <link rel="stylesheet" href="assets/story/method.css?v=f4f5aae1b7">
   <script type="module" src="assets/story/method.js?v=c984058ae1"></script>
@@ -89,13 +89,13 @@
         <button class="wall-angle" data-sim="stack_blocks_three" title="RoboTwin · Stack blocks" aria-label="RoboTwin · Stack blocks, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button class="wall-angle" data-cell="55" data-pair="3" title="Drawer retrieval" aria-label="Drawer retrieval, compare Proactive and Reactive" aria-haspopup="dialog">
+        <button class="wall-angle" data-sim="stack_bowls_two" title="RoboTwin · Stack bowls" aria-label="RoboTwin · Stack bowls, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button class="wall-angle" data-cell="40" data-pair="0" title="Peg insertion" aria-label="Peg insertion, compare Proactive and Reactive" aria-haspopup="dialog">
+        <button class="wall-angle" data-sim="click_bell" title="RoboTwin · Ring a bell" aria-label="RoboTwin · Ring a bell, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button class="wall-angle" data-cell="25" data-pair="3" title="Drawer retrieval" aria-label="Drawer retrieval, compare Proactive and Reactive" aria-haspopup="dialog">
+        <button class="wall-angle" data-sim="place_bread_basket" title="RoboTwin · Bread basket" aria-label="RoboTwin · Bread basket, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
         <button class="wall-angle" data-cell="12" data-pair="1" title="Headphones" aria-label="Headphones, compare Proactive and Reactive" aria-haspopup="dialog">
@@ -104,22 +104,22 @@
         <button class="wall-angle" data-cell="63" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button class="wall-angle" data-cell="42" data-pair="0" title="Peg insertion" aria-label="Peg insertion, compare Proactive and Reactive" aria-haspopup="dialog">
+        <button class="wall-angle" data-cell="25" data-pair="3" title="Drawer retrieval" aria-label="Drawer retrieval, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
+        </button>
+        <button class="wall-angle" data-cell="40" data-pair="0" title="Peg insertion" aria-label="Peg insertion, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
+        </button>
+        <button class="wall-angle" data-sim="rotate_qrcode" title="RoboTwin · Rotate a QR sign" aria-label="RoboTwin · Rotate a QR sign, compare Proactive and Reactive" aria-haspopup="dialog">
+          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
+        </button>
+        <button class="wall-angle" data-sim="stamp_seal" title="RoboTwin · Stamp a seal" aria-label="RoboTwin · Stamp a seal, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
         <button class="wall-angle" data-cell="32" data-pair="4" title="Cassette player" aria-label="Cassette player, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
-        <button class="wall-angle" data-cell="81" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
-        </button>
-        <button class="wall-angle" data-cell="54" data-pair="1" title="Headphones" aria-label="Headphones, compare Proactive and Reactive" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
-        </button>
-        <button class="wall-angle" data-cell="77" data-pair="4" title="Cassette player" aria-label="Cassette player, compare Proactive and Reactive" aria-haspopup="dialog">
-          <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
-        </button>
-        <button class="wall-angle" data-cell="34" data-pair="2" title="Building blocks" aria-label="Building blocks, compare Proactive and Reactive" aria-haspopup="dialog">
+        <button class="wall-angle" data-sim="handover_mic" title="RoboTwin · Pass a microphone" aria-label="RoboTwin · Pass a microphone, compare Proactive and Reactive" aria-haspopup="dialog">
           <canvas aria-hidden="true"></canvas><i><svg><use href="#plus"/></svg></i>
         </button>
       </div>
@@ -342,7 +342,6 @@
         <figure id="results" class="training-result" aria-labelledby="mean-rate">
           <div class="training-heading">
             <h3 id="mean-rate">Mean success rate</h3>
-            <button class="textlink" data-lab="results">Full results <svg><use href="#external"/></svg></button>
           </div>
           <div class="training-plot" id="policy-rates" data-focus="0"></div>
           <figcaption>5 real tasks. 50 RoboTwin tasks per setting. Gains from Base to Round 2 are in percentage points (pp).</figcaption>

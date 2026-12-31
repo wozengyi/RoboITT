@@ -47,12 +47,46 @@
   const spots=all('.spotlights button');
   const tiles=spots.map(b=>$('canvas',b).getContext('2d',{alpha:false}));
   const cell=id=>[(id%10)*192,Math.floor(id/10)*120,192,120];
+  // The last two rows of wall-tasks contain six 320 × 240 previews each.
+  const simSlots=[
+    'stack_blocks_three','place_bread_basket','handover_mic',
+    'hanging_mug','stack_bowls_two','click_bell',
+    'stamp_seal','place_bread_skillet','place_phone_stand',
+    'rotate_qrcode','scan_object','turn_switch'
+  ];
+  const featured=spots.map(b=>b.dataset.sim||tasks[Number(b.dataset.pair)].id);
+  // Keep the contact point in view when the tile is wider than the film.
+  const focalY={stack_blocks_three:.73,stack_bowls_two:.63,click_bell:.86,
+    place_bread_basket:.8,rotate_qrcode:.75,handover_mic:.24};
+  const tileY=spots.map(b=>focalY[b.dataset.sim]??(b.dataset.cell==='40' ? .85 : .5));
   const cropRects=spots.map(b=>{
-    if(b.hasAttribute('data-sim'))return [0,1440,320,240];
+    if(b.dataset.sim){
+      const slot=simSlots.indexOf(b.dataset.sim);
+      return [(slot%6)*320,1440+Math.floor(slot/6)*240,320,240];
+    }
     if(b.hasAttribute('data-cell'))return cell(Number(b.dataset.cell));
     return [384*Number(b.dataset.pair),1200,384,240];
   });
-  const realCells=[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,34,36,37,38,40,42,43,44,45,46,47,48,49,53,54,55,57,60,62,63,64,65,66,69,70,71,72,74,76,77,79,81,82,84,85,86,88,89,90,91,93,94,95,97,98,99];
+  // Background cell IDs, grouped by task so neighboring angles stay distinct.
+  const wallGroups={
+    peg:[1,4,18,20,22,26,40,42,44,46,48,62,64,66,70,86,88,90],
+    headphones:[9,12,14,15,29,38,54,57,60,76,82,84,98,99],
+    blocks:[2,16,17,19,21,23,37,43,45,63,65,79,81,85],
+    drawer:[3,7,11,25,27,31,47,49,55,69,71,89,91,93,95],
+    cassette:[5,8,10,13,28,30,32,34,36,53,72,74,77,94,97],
+    stack_blocks_three:[0,59],
+    place_bread_basket:[39,75],
+    handover_mic:[56,92],
+    hanging_mug:[33,68],
+    stack_bowls_two:[51,83],
+    click_bell:[6,61],
+    stamp_seal:[41,78],
+    place_bread_skillet:[58,96],
+    place_phone_stand:[35,73],
+    rotate_qrcode:[52,87],
+    scan_object:[24,67],
+    turn_switch:[50,80]
+  };
   const buffer=document.createElement('canvas');
   buffer.width=1920;buffer.height=1920;
   const source=buffer.getContext('2d',{alpha:false});
@@ -110,26 +144,42 @@
     const scale=Math.min(devicePixelRatio||1,1.7,Math.max(.6,2350/w));
     wall.width=Math.round(w*scale);wall.height=Math.round(h*scale);
     const cw=w/cols,ch=h/rows,gutter=w<=700?1.4:2;
-    // Only the single foreground block-stacking tile uses a simulation.
-    const boxes=[];
+    // Balance all 100 angles at layout time. Each task gets a turn in
+    // proportion to its clip count, including 24 clips from RoboTwin.
+    const groups=Object.entries(wallGroups).map(([key,cells])=>({key,cells,credit:0,used:0}));
+    const grid=[];
+    rects=[];
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-      const x=c*cw,y=r*ch;
+      const x=c*cw,y=r*ch,p=r*cols+c;
       if(slots.some(([l,t,a,b])=>x>=l&&y>=t&&x+cw<=l+a&&y+ch<=t+b))continue;
+      const avoid=new Set([grid[p-cols]]);
+      if(c>0){avoid.add(grid[p-1]);avoid.add(grid[p-cols-1]);}
+      if(c+1<cols)avoid.add(grid[p-cols+1]);
+      slots.forEach(([l,t,a,b],i)=>{
+        if(x+cw*1.5>l&&x<l+a+cw*.5&&y+ch*1.5>t&&y<t+b+ch*.5)avoid.add(featured[i]);
+      });
+      let chosen;
+      for(const group of groups){
+        group.credit+=group.cells.length;
+        if(!avoid.has(group.key)&&(!chosen||group.credit>chosen.credit))chosen=group;
+      }
+      chosen.credit-=100;
+      grid[p]=chosen.key;
+      const id=chosen.cells[chosen.used++%chosen.cells.length];
       const x0=Math.round(x*scale),y0=Math.round(y*scale);
-      boxes.push([x0,y0,Math.round((x+cw-gutter)*scale)-x0,Math.round((y+ch-gutter)*scale)-y0]);
+      rects.push([...cell(id),x0,y0,Math.round((x+cw-gutter)*scale)-x0,Math.round((y+ch-gutter)*scale)-y0]);
     }
-    rects=boxes.map((box,i)=>[...cell(realCells[(i*31)%realCells.length]),...box]);
     slots.forEach(([left,top,width,height],i)=>{
       Object.assign(spots[i].style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
       tiles[i].canvas.width=Math.round(width*scale);tiles[i].canvas.height=Math.round(height*scale);
     });
     paintWall();
   }
-  function cover(context,sx,sy,sw,sh,dx,dy,dw,dh){
+  function cover(context,sx,sy,sw,sh,dx,dy,dw,dh,alignY=.5){
     if(dw<1||dh<1)return;
     const factor=Math.min(sw/dw,sh/dh);
     const rw=dw*factor,rh=dh*factor;
-    context.drawImage(buffer,sx+(sw-rw)*.5,sy+(sh-rh)*.5,rw,rh,dx,dy,dw,dh);
+    context.drawImage(buffer,sx+(sw-rw)*.5,sy+(sh-rh)*alignY,rw,rh,dx,dy,dw,dh);
   }
   function paintWall(){
     const image=hasFrame&&atlas.readyState>=2?atlas:poster;
@@ -137,7 +187,7 @@
     source.drawImage(image,0,0,buffer.width,buffer.height);
     ctx.fillStyle='#faf8f3';ctx.fillRect(0,0,wall.width,wall.height);
     for(const box of rects)cover(ctx,...box);
-    tiles.forEach((t,i)=>cover(t,...cropRects[i],0,0,t.canvas.width,t.canvas.height));
+    tiles.forEach((t,i)=>cover(t,...cropRects[i],0,0,t.canvas.width,t.canvas.height,tileY[i]));
   }
 
   function followWall(){

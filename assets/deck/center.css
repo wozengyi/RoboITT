@@ -83,6 +83,9 @@
 @media(max-width:690px){
  #paper-credits #paper-byline{font-size:clamp(13px,3.6vw,17px);gap:.51em .91em;min-height:14svh}
 }
+@media(max-width:520px){
+ #paper-credits #paper-byline{max-width:23em}
+}
 @media(max-height:600px) and (min-width:601px){
  #top{min-height:452px;--size:min(53vw,80svh);--axis:53%}
  #top .spotlights button span{font-size:10px;padding:0 5px 4px}

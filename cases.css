@@ -1,0 +1,30 @@
+.env-tabs{display:inline-flex;align-items:center;gap:2px;padding:2px;background:#e3eae9;border-radius:7px}
+html body .env-tabs button,html body.clean[data-ui] main.app .env-tabs button{min-height:0!important;height:25px!important;line-height:1!important;border:0!important;border-radius:5px!important;padding:0 13px!important;background:transparent!important;color:#405350!important;font:600 12px system-ui!important;box-shadow:none!important}
+html body .env-tabs button[aria-pressed=true],html body.clean[data-ui] main.app .env-tabs button[aria-pressed=true]{color:white!important;background:#26675d!important}
+html body .env-tabs button:last-child[aria-pressed=true],html body.clean[data-ui] main.app .env-tabs button:last-child[aria-pressed=true]{background:#345c78!important}
+.lab .bench .options{display:none}
+.lab .bench .task-head,.task-head{grid-column:1/-1;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.task-head select,.task-head button{font:12px system-ui;border:1px solid #cdd7d7;border-radius:6px;background:white;color:#26393a;padding:5px 8px}
+.task-head select{flex:1;min-width:140px;max-width:255px;height:30px}
+.task-head small{margin-left:auto;color:#526565;font:12px system-ui}
+.lab .bench{background:#f3f7f9;border-color:#d6dfdf}
+.lab .bench.is-sim .monitor video{aspect-ratio:16/9!important;object-fit:contain}
+#attribution .bench.is-sim .monitor video{aspect-ratio:4/3!important;max-height:246px;border-radius:6px;width:auto;margin:auto;max-width:100%}
+.lab .bench.is-sim :is(.meter,.auditline,.readout){display:none}
+.lab .bench.is-sim .feed{margin-bottom:6px}
+.lab .bench.is-sim .tools button[aria-pressed=true],.task-head button[aria-pressed=true]{background:#345c78;color:#fff}
+.lab .bench.is-sim .evidence strong{color:#345c78}
+#robotwin .planner-box{margin:15px auto 10px;border:1px solid #d6dfdf;background:#f3f7f9;padding:10px;border-radius:9px}
+.planner-box video{display:block;aspect-ratio:16/9;width:100%;object-fit:contain;border-radius:6px;background:#162026;margin-top:9px;max-height:342px}
+.planner-box video.joint{aspect-ratio:32/9}
+.planner-box .task-head{gap:6px}
+.planner-box .task-head button{font:12px system-ui;padding:6px 9px}
+.planner-box .task-head strong{font:600 12px system-ui;background:#345c78;color:white;padding:6px 13px;border-radius:5px}
+@media(max-width:540px){.task-head small{display:none}.task-head select{max-width:100%}}
+.lab .bench .task-head>div{order:3}
+.lab .bench .task-head small{margin-left:auto;margin-right:4px}
+@media(min-width:736px){
+#robotwin .planner-box{min-height:394px}
+#robotwin .planner-box video{max-height:333px}
+}
+@media(max-width:540px){.lab .bench .task-head>div{margin-left:auto}}

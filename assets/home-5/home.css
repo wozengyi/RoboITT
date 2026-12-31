@@ -1,0 +1,202 @@
+/* Project film */
+#film.column{width:min(960px,100% - var(--gutter) * 2);max-width:none;margin-inline:auto}
+#film .cinema{isolation:isolate}
+#film-video{display:block;aspect-ratio:16/9;width:100%;height:auto;object-fit:contain}
+#film .cinema .film-cover:not([hidden]){
+  inset:65% auto auto 50%;transform:translate(-50%,-50%);display:flex;
+  align-items:center;justify-content:center;gap:10px;padding:0 17px;height:44px;
+  white-space:nowrap;background:rgba(25,24,21,.89);color:#fffdf7;border-radius:24px;
+  border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 9px #16120c20;
+  font:17px/1 var(--serif);transition:background-color .16s
+}
+#film .cinema .film-cover:hover{background:var(--ink)}
+#film .cinema:has(.film-cover:not([hidden])){cursor:pointer}
+#film .film-cover svg{margin-top:-2px}
+#film .film-cover small{color:#ebe7de;font:12px/1 var(--mono)}
+#film .film-cover:focus-visible{outline:3px solid white;outline-offset:3px}
+#film .film-tools{margin-top:7px}
+#film .trajectory-links{min-width:min(318px,100vw - 2 * var(--gutter));max-height:min(52vh,455px);z-index:11}
+#film .trajectory-links time{font-variant-numeric:tabular-nums}
+#film .trajectory-links button{margin:0;padding:8px 10px;text-align:left}
+#film .trajectory-links button[aria-current=true]{color:var(--pine)}
+#film .trajectory-links button:focus-visible{outline:2px solid var(--cool);outline-offset:-2px}
+
+/* Keep a camera choice and both trial types in the same player. */
+#tasks .task-strip{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+  margin-top:19px;margin-bottom:13px
+}
+#tasks .task-strip button{
+  padding:0 0 8px;display:block;position:relative;color:var(--muted);
+  border:0;border-radius:0;border-bottom:2px solid transparent;background:none;
+  font:16px/1.18 var(--serif);cursor:pointer;text-align:center;
+}
+#tasks .task-strip img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;
+  border-radius:4px;margin:0 0 10px;filter:saturate(.84);opacity:.85;transition:opacity .16s}
+#tasks .task-strip button:hover img,#tasks .task-strip button[aria-pressed=true] img{opacity:1;filter:none}
+#tasks .task-strip button[aria-pressed=true]{font-weight:700;color:var(--ink);border-color:var(--ink)}
+#tasks .task-strip button:hover{color:var(--ink)}
+
+#tasks .demo-player{margin-top:0}
+#tasks .demo-controls{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+#tasks .demo-controls label[hidden]{display:none}
+#tasks .demo-controls select{height:34px}
+#tasks .demo-controls .env-tabs button{min-height:28px}
+#tasks .task-strip button:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+#tasks .demo-screen video:not(:fullscreen){display:block;min-height:115px}
+
+/* Follow the four agents while retaining the direct replay link. */
+:root{--topbar:0px;--step-height:46px}
+#method .method-position{height:var(--step-height);margin-block:16px 0}
+#method .chapters{
+  margin:0;height:var(--step-height);width:100%;display:grid;gap:0;align-items:stretch;
+  grid-template-columns:1.17fr .87fr 1.1fr .93fr 1.18fr;
+  border-block:1px solid var(--line);background:var(--page);z-index:9
+}
+#method .chapters.is-pinned{position:fixed;top:var(--topbar);left:50%;transform:translateX(-50%);width:var(--column)}
+#method .chapters a{
+  margin:0;min-width:0;padding:3px 0 0;justify-content:center;align-items:center;
+  position:relative;color:var(--muted);font:15px/1.1 var(--serif)
+}
+#method .chapters a[aria-current=step]{color:var(--pine);font-weight:700}
+#method .chapters a[aria-current=step] span{color:var(--pine)}
+#method .chapters a[aria-current=step]::after{
+  content:"";position:absolute;height:2px;background:var(--pine);bottom:-1px;left:0;right:0
+}
+#method .chapters a:hover{color:var(--ink)}
+#method .chapters a:focus-visible{outline:2px solid var(--cool);outline-offset:-2px}
+main .lab[id]{scroll-margin-top:calc(var(--topbar) + var(--step-height) + 17px - var(--doc-pad,0px))}
+#repairs,#robotwin .planner-box{scroll-margin-top:calc(var(--topbar) + var(--step-height) + 18px - var(--doc-pad,0px))}
+#method .trial-view figcaption{margin-bottom:12px}
+#replay iframe:not([src]),#takeover iframe:not([src]){height:362px}
+@media(max-width:1260px){:root{--topbar:38px;--doc-pad:34px}}
+@media(max-width:735px){
+  #tasks .task-strip{gap:7px}
+  #tasks .task-strip button{font-size:14px}
+  #film .cinema .film-cover:not([hidden]){height:38px;padding-inline:14px;gap:7px;font-size:15px}
+  #film .film-cover small{font-size:11px}
+}
+@media(max-width:650px){
+  :root{--step-height:51px}
+  #film .cinema .film-cover:not([hidden]){inset:82% auto auto 50%;height:34px;font-size:14px;padding-inline:12px}
+  #film .film-cover svg{width:11px;height:11px}
+  #film .film-tools{gap:5px;margin-top:4px}
+  #film .film-tools :is(summary,a){padding:10px 0}
+  #film .trajectory-links{max-height:min(38vh,330px)}
+  #film .trajectory-links button{min-height:39px}
+  #tasks .task-strip{margin-block:14px 9px;gap:5px}
+  #tasks .task-strip button{font-size:clamp(10px,3.1vw,14px);padding-bottom:6px}
+  #tasks .task-strip button img{aspect-ratio:1.08;border-radius:3px;margin-bottom:7px}
+
+
+  #tasks .demo-controls{grid-template-columns:1fr;gap:6px}
+  #tasks .demo-controls .env-tabs{grid-column:auto}
+  #tasks .demo-controls select{height:36px}
+  #tasks .demo-controls .env-tabs button{min-height:30px}
+  #tasks .demo-controls label svg{display:block}
+  #tasks .demo-controls label select{font-size:12px;padding-left:31px}
+  #tasks .demo-player figcaption button{min-height:33px}
+  #method .chapters a{
+    font-size:clamp(11px,3.45vw,15px);flex-direction:column;gap:4px;padding:0;min-height:0
+  }
+  #method .chapters a span{font-size:10px}
+  #method .trial-view figcaption{margin-bottom:8px}
+  #replay iframe:not([src]),#takeover iframe:not([src]){height:630px}
+}
+@media(max-width:355px){
+  #film .cinema .film-cover:not([hidden]){height:31px;gap:6px;font-size:13px}
+  #film .film-cover small{font-size:10px}
+  #tasks .task-strip{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  #film .film-cover,#tasks .task-strip img{transition:none!important}
+}
+
+/* Use the names from the opening chapter titles at every screen size. */
+#tasks .task-strip button {display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-width:0}
+#tasks .task-strip .task-name {display:flex; align-items:center; justify-content:center; flex:1; white-space:normal; line-height:1.19; text-wrap:balance}
+#overview .research-teaser {margin:1.35rem auto 2.25rem; width:100%; max-width:100%; padding:0}
+#overview .research-teaser img {display:block; width:100%; height:auto}
+#overview .research-teaser figcaption {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.35rem 1rem; border:0; margin:0; padding:.5rem 0 0; font:normal 15px/1.45 var(--serif); color:var(--muted)}
+#overview .research-teaser a {color:var(--cool); text-underline-offset:.18em}
+@media(max-width:735px) {
+  #tasks .task-strip .task-name {min-height:2.38em}
+  #overview .research-teaser figcaption {font-size:clamp(12px,3.38vw,15px)}
+}
+@media(max-width:650px) {
+  #tasks .task-strip button {font:normal clamp(10px,2.86vw,14px)/1.19 var(--serif)}
+}
+/* Preserve the paper's two bylines where they fit. Keep names intact on phones. */
+.front .authors .byline-row:first-child span:last-child::after {content:","}
+.front .affiliations {column-gap:14px}
+.front .author-contacts {align-items:baseline}
+@media(max-width:850px){
+  .front .affiliations {max-width:630px;margin-inline:auto;row-gap:4px}
+}
+@media(max-width:650px){
+  .front .byline-row {display:contents}
+  .front .authors {text-wrap:balance}
+  .front .author-contacts span {width:100%}
+}
+
+/* Each figure uses the same uncropped image on the page and in the viewer. */
+#overview .open-figure {display:block;width:100%;padding:0;border:0;background:white;cursor:zoom-in}
+#overview .open-figure:focus-visible {outline:2px solid var(--cool);outline-offset:-2px}
+#overview .open-figure img {display:block;width:100%;height:auto}
+#overview .method-map figcaption {font-size:15px;line-height:1.45;gap:.35rem 1rem}
+#overview .method-map figcaption a {color:var(--cool);margin-left:auto;text-decoration:underline;text-underline-offset:.18em}
+#overview .method-map figcaption button {margin-left:0}
+#large-figure {width:min(96vw, calc((95dvh - 60px) * 1.624), 1680px);max-height:95dvh}
+#large-figure img {height:auto;display:block}
+#large-figure.zoomed {width:96vw}
+#large-figure.zoomed img {width:max(1680px,135vw);max-width:3360px}
+#large-figure div {overscroll-behavior:contain}
+html:has(#large-figure[open]) {overflow:hidden}
+@media(max-width:735px){
+  #overview .method-map figcaption {font-size:clamp(12px,3.38vw,15px);gap:.35rem .7rem}
+  #overview .method-map figcaption span {width:100%}
+  #overview .method-map figcaption :is(button,a) {font-size:inherit}
+  #overview .method-map figcaption a {margin-left:0}
+  #overview .method-map figcaption button {margin-left:auto}
+  #large-figure form {padding:7px 10px;gap:6px}
+  #large-figure form button {padding:7px 9px}
+}
+
+/* Link regions stay aligned to the full page images as they scale. */
+#overview .figure-links {position:relative}
+#overview .module-link {position:absolute;display:block;width:auto;height:auto;padding:0;border:0;border-radius:5px;outline-offset:-2px;cursor:pointer}
+#annotated-rollout .module-link[href="#attribution"] {inset:40.9% 63.9% 26% 0.35%}
+#annotated-rollout .module-link[href="#takeover"] {inset:40.9% 0.35% 26% 63.9%}
+#annotated-rollout .module-link[href="#robotwin"] {inset:74.7% 60.15% 0.35% 0.35%}
+#annotated-rollout .module-link[href="#cleaning"] {inset:74.7% 0.35% 0.35% 40.55%}
+#annotated-rollout .module-link[href="#iterations"] {inset:41.25% 36.65% 26.4% 36.65%}
+#method-figure .module-link[href="#attribution"] {inset:36% 75.25% 9.25% 3.65%}
+#method-figure .module-link[href="#takeover"] {inset:36% 55.55% 9.25% 25.4%}
+#method-figure .module-link[href="#robotwin"] {inset:36% 24% 9.25% 47.4%}
+#method-figure .module-link[href="#cleaning"] {inset:36% 4.6% 9.25% 78.1%}
+#method-figure .module-link[href="#iterations"] {inset:0.35% 2.85% 69.8% 49.55%}
+
+#overview .module-link:is(:hover,:focus-visible,:active) {background:#5291bf12;outline:2px solid var(--cool)}
+#overview .module-link:is([href="#takeover"],[href="#cleaning"]):is(:hover,:focus-visible,:active) {background:#ce744010;outline-color:var(--warm)}
+
+/* Keep the previous film width on short screens. On taller screens aim for a 65vh frame. */
+@media (min-width:900px) {
+  #film.column {
+    --film-width:clamp(960px,116svh,1040px);
+    width:min(var(--film-width),100% - 2 * var(--gutter));
+  }
+  main {--demo-width:800px}
+  #tasks .task-strip, #tasks .demo-player, .lab .qc-layout,
+  .lab.station iframe, #robotwin .planner-box {
+    width:var(--demo-width);
+    max-width:100%;
+  }
+  /* The training and round players sit inside the narrower reading column. */
+  #method .trial-picker, #method .trial-view, #iterations .round-player {
+    width:var(--demo-width);
+    margin-inline:calc((100% - var(--demo-width)) / 2);
+  }
+  #tasks .demo-screen video:not(:fullscreen),
+  #robotwin .planner-box video:not(:fullscreen) {max-height:min(440px,55vh)}
+  #attribution .bench.is-sim .monitor video:not(:fullscreen) {max-height:290px}
+}

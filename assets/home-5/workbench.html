@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><base href="../../"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; media-src 'self' file:; img-src 'self' data: file:">
+<title>Stereo Material Workbench · Recorded trials</title>
+<link rel="stylesheet" href="stereo47.css"><link rel="stylesheet" href="offline47.css?v=media-1040-800">
+<link rel="stylesheet" href="cases.css?v=13"><link rel="stylesheet" href="journal.css?v=41"><body class="clean" data-ui="replay"><main class="app" data-mode="live" data-view="replay">
+<header class="topbar"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 52 36" width="46" height="32" fill="none" aria-hidden="true"><g transform="skewX(-13) translate(4 0)" stroke-width="4.6"><rect x="4" y="5" width="25" height="26" rx="11" stroke="#008376"/><rect x="22" y="5" width="25" height="26" rx="11" stroke="#3367b8"/></g></svg></span>Stereo Material Workbench</div><div class="stage-actions">Offline · Recorded trials</div></header>
+<section class="panel context-bar"><label class="field"><span class="field-label">Dataset</span><select id="dataset"></select></label><label class="field"><span class="field-label">Camera pair</span><select id="camera"><option value="stereo">Left + right head cameras</option><option value="detail">Head + detail</option></select></label>
+<button type="button" id="loadEpisode">Placement guide</button></section>
+<div class="workspace">
+<section class="panel viewer"><header class="panel-heading"><h2>Stereo feed</h2><span class="status" id="cameraState">Ready</span></header>
+<div class="stereo-strip"><span>Left camera</span><span id="right">Right camera</span></div>
+<div id="imageStage"><video controls controlslist="nodownload" muted playsinline preload="metadata" aria-label="Recorded robot cameras"></video></div>
+<div class="viewer-footer"><div class="viewer-line"><strong id="time">0.00 s</strong><span id="progress"></span></div><progress id="bar"></progress><p id="note"></p></div></section>
+<aside class="rail">
+<section class="panel tool-panel replay-only" id="manualReplay"><div class="panel-heading"><h2 id="replayPreparation">Preparation</h2></div>
+<div id="pegTrials" role="group" aria-label="Peg insertion recordings" hidden>
+<button type="button" value="prevent36" title="Before the miss">Proactive</button>
+<button type="button" value="recover37" title="At the miss">Reactive</button>
+<button type="button" value="task4" title="Original training recording">Training</button></div>
+<div id="presets"></div>
+<button id="checkTrajectory" type="button">Check recording</button><p id="trajectoryResult" class="hint" role="status"></p></section>
+<section class="panel tool-panel replay-only" id="webReplayControls"><div class="panel-heading"><h2 id="transportTitle">Replay controls</h2><span class="status" id="runPhase">Idle</span></div>
+<details id="frameSettings" open><summary>Frame settings <span id="frameSummary"></span></summary>
+<div id="playOptions"><label class="field"><span class="field-label">Frame</span><input id="pauseAfter" type="number" min="0" step="1"></label>
+<label class="field"><span class="field-label">At this frame</span><select id="handoffMode"><option value="">Pause only</option><option value="manual">Human takeover</option><option value="model">Policy switch</option></select></label></div></details>
+<button class="primary" id="playEpisode">Replay to frame</button>
+<button id="next">Open Takeover ↓</button>
+<p class="hint" id="handoffState" role="status"></p></section></aside></div>
+</main><script>const records={"retrieve": {"parts": [[0, 100, "model"], [100, 156, "paused"], [156, 1047, "takeover"], [1047, 1149, "paused"], [1149, 1711, "model"], [1711, 1735, "paused"]], "n": 1735, "offset": 1605, "keep": [[180, 609], [646, 1025]], "errors": [[609, 646]]}, "jimu": {"parts": [[0, 102, "model"], [102, 159, "paused"], [159, 391, "takeover"], [391, 451, "paused"], [451, 644, "model"], [644, 695, "paused"], [695, 823, "takeover"], [823, 874, "paused"], [874, 1070, "model"], [1070, 1104, "paused"], [1104, 1446, "takeover"], [1446, 1486, "paused"], [1486, 2060, "model"], [2060, 2101, "paused"], [2101, 2416, "takeover"], [2416, 2499, "paused"]], "n": 2499, "offset": 380, "keep": [[186, 391], [695, 710], [717, 823], [1104, 1445], [2101, 2416]], "errors": [[180, 186]]}, "guaerji": {"parts": [[0, 130, "model"], [130, 180, "paused"], [180, 651, "takeover"], [651, 669, "paused"]], "n": 669, "offset": 491, "keep": [[180, 647]], "errors": []}, "cidaiji": {"parts": [[0, 123, "model"], [123, 179, "paused"], [179, 954, "takeover"], [954, 970, "paused"]], "n": 970, "offset": 692, "keep": [[180, 247], [248, 253], [289, 410], [435, 764], [798, 953]], "errors": [[253, 289], [410, 435], [764, 798]]}, "task4": {"parts": [[0, 180, "estimate"], [180, 508, "estimated"]], "n": 508, "offset": 250, "keep": [[182, 245], [305, 472]], "errors": []}};</script><script src="assets/home-5/task-menu.js?v=1"></script><script src="assets/cases/index.js"></script><script src="assets/lab/log.js"></script><script src="assets/home-5/offline47.js?v=1"></script><script src="assets/home-5/sim47.js?v=1"></script></body></html>

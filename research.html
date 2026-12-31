@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboITT replays failed robot trials to collect demonstrations that teach vision-language-action policies how to prevent errors and recover from them.">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>RoboITT · Learning from Replayed Robot Failures</title>
+  <link rel="preload" href="assets/home-5/directcut-poster.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="site.css?v=25">
+  <script src="assets/home-5/site.js?v=1" defer></script>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="method.css?v=25">
+  <script defer src="assets/lab/log.js"></script>
+  <script defer src="assets/home-5/method.js?v=1"></script>
+
+  <link rel="stylesheet" href="training-home.css">
+  <link rel="stylesheet" href="platform.css">
+  <link rel="stylesheet" href="cases.css">
+  <link rel="stylesheet" href="pipeline.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="project.css?v=44">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script defer src="assets/home-5/training-home.js?v=1"></script>
+  <script defer src="platform.js?v=44"></script>
+  <script defer src="assets/cases/index.js"></script>
+  <script defer src="assets/home-5/task-menu.js?v=1"></script>
+  <script defer src="assets/home-5/cases.js?v=1"></script>
+  <script defer src="assets/cases/signals.js"></script>
+  <script defer src="assets/cases/failures.js"></script>
+  <script defer src="pipeline.js?v=29"></script>
+  <script defer src="assets/observations.js"></script>
+  <script defer src="assets/home-5/project.js?v=paper-pending-1"></script>
+<style>
+a[data-paper][aria-disabled="true"] {
+  color: #77736c;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+#results .mean-mark {stroke:var(--page);stroke-width:1.6}
+#results .real-gain, #results .real-row {color:var(--pine)}
+#results .real-row > * {font-weight:700}
+@media(max-width:920px){
+  #results .result-deltas {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media(max-width:650px){
+  #results .result-deltas dd {font-size:clamp(20px,6.25vw,29px)}
+  #results .result-deltas dt {font-size:clamp(14px,4.15vw,16px)}
+}
+</style>
+  <link rel="stylesheet" href="assets/home-5/home.css?v=summary-800">
+  <script defer src="assets/home-5/home.js?v=20261230-1651"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+  <header class="front" id="top">
+    <h1>RoboITT</h1>
+    <svg class="track" viewBox="0 0 168 18" aria-hidden="true">
+      <g stroke-width="3.6" stroke-linecap="round" fill="none">
+        <path stroke="#527b9c" d="M6 9H53 C69 9 65 3 81 3 H111 Q125 3 135 9H162"/>
+        <path stroke="#ce7440" d="M53 9 C69 9 65 15 81 15 H111 Q125 15 135 9H162"/>
+      </g>
+      <g fill="#252522"><circle cx="53" cy="9" r="4"/><circle cx="135" cy="9" r="4"/></g>
+    </svg>
+    <p class="titleline">It Takes Two<span>Learning from Replayed Robot Failures via Proactive and Reactive Takeovers</span></p>
+    <div class="authors">
+      <div class="byline-row"><span>Zengyi Wo<sup>1,2</sup></span> <span>Yukang Cao<sup>2,†</sup></span> <span>Shiyu Zhang<sup>1</sup></span> <span>Zeyu Lou<sup>1,2</sup></span> <span>Chengjing Yuan<sup>2</sup></span></div>
+      <div class="byline-row"><span>Wende Tan<sup>3,†</sup></span> <span>ZY Cui<sup>1</sup></span> <span>Jingkang Yang<sup>2</sup></span> <span>Liang Wang<sup>4</sup></span> <span>Chenyang Si<sup>1,2,†</sup></span></div>
+    </div>
+    <details class="contact-details" open><summary>Affiliations &amp; contact</summary>
+      <div class="affiliations">
+        <span><sup>1</sup> Nanjing University</span>
+        <span><sup>2</sup> Action Intelligence</span>
+        <span><sup>3</sup> Imperial College London</span>
+        <span><sup>4</sup> Institute of Automation, Chinese Academy of Sciences</span>
+      </div>
+      <div class="author-contacts">
+        <span>† Corresponding authors</span>
+        <a href="mailto:zengyiwo@gmail.com">zengyiwo@gmail.com</a>
+        <a href="mailto:chenyang.si@nju.edu.cn">chenyang.si@nju.edu.cn</a>
+      </div>
+    </details>
+    <nav class="resources" aria-label="Project resources">
+      <a href="#tasks"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></g></svg><span><span class="wide-only">Robot </span>Demos</span></a>
+      <a data-paper role="link" aria-disabled="true">Paper</a>
+      <a href="https://github.com/wozengyi/RoboITT">GitHub<span class="wide-only">&nbsp;↗</span></a>
+    </nav>
+  </header>
+  <section id="film" class="column" aria-label="Project film">
+    <div class="cinema">
+      <video id="film-video" controls controlslist="nodownload" playsinline preload="none" width="1920" height="1080" poster="assets/home-5/directcut-poster.jpg" aria-label="RoboITT project film with English narration">
+
+        <source src="RoboITT-Demo.mp4?v=directcut-4977" type="video/mp4">
+      </video>
+      <button type="button" class="film-cover" hidden aria-label="Play the RoboITT film, 2 minutes 46 seconds"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><path fill="currentColor" d="M3 1.8v12.4L14 8Z"/></svg>Watch film <small>2:46</small></button>
+    </div>
+    <div class="film-tools">
+      <details class="film-index">
+        <summary><span aria-hidden="true">☰</span> Chapters</summary>
+        <div class="trajectory-links" aria-label="Film chapters">
+          <button type="button" data-sec="0.00067"><time>00:00</time>Rewind</button>
+          <button type="button" data-sec="5.40067"><time>00:05</time>Five tasks in replay</button>
+          <button type="button" data-sec="6.36733"><time>00:06</time>Error onset</button>
+          <button type="button" data-sec="7.76733"><time>00:08</time>Corrective actions</button>
+          <button type="button" data-sec="12.93400"><time>00:13</time>It Takes Two</button>
+          <button type="button" data-sec="17.30067"><time>00:17</time>Learning from failures</button>
+          <button type="button" data-sec="24.96733"><time>00:25</time>Four agents</button>
+          <button type="button" data-sec="31.46733"><time>00:31</time>Failure attribution</button>
+          <button type="button" data-sec="38.60067"><time>00:39</time>Takeover selection</button>
+          <button type="button" data-sec="45.36733"><time>00:45</time>Proactive and reactive takeovers</button>
+          <button type="button" data-sec="64.10067"><time>01:04</time>Repair Agent</button>
+          <button type="button" data-sec="70.50067"><time>01:10</time>Policy self-takeover and human takeover</button>
+          <button type="button" data-sec="76.80067"><time>01:17</time>Planning in RoboTwin</button>
+          <button type="button" data-sec="80.33400"><time>01:20</time>Block stacking</button>
+          <button type="button" data-sec="95.56733"><time>01:36</time>Data quality control</button>
+          <button type="button" data-sec="102.63400"><time>01:43</time>Results in simulation</button>
+          <button type="button" data-sec="109.43400"><time>01:49</time>Five-task mean on the real robot</button>
+          <button type="button" data-sec="118.80067"><time>01:59</time>Play · Real-world demonstrations</button>
+          <button type="button" data-sec="121.80067"><time>02:02</time>Real-world demonstrations</button>
+          <button type="button" data-sec="123.73400"><time>02:04</time>Peg insertion and headphones</button>
+          <button type="button" data-sec="125.66733"><time>02:06</time>Building blocks</button>
+          <button type="button" data-sec="129.53400"><time>02:10</time>Five tasks in parallel</button>
+          <button type="button" data-sec="134.36733"><time>02:14</time>Insert and hang</button>
+          <button type="button" data-sec="137.30067"><time>02:17</time>Rack retrieval and block assembly</button>
+          <button type="button" data-sec="145.03400"><time>02:25</time>Drawer, tree and cassette player</button>
+          <button type="button" data-sec="151.30067"><time>02:31</time>Cassette pickup</button>
+          <button type="button" data-sec="152.76733"><time>02:33</time>Cassette loading in two views</button>
+          <button type="button" data-sec="156.63400"><time>02:37</time>Play</button>
+          <button type="button" data-sec="158.50067"><time>02:38</time>Full table</button>
+          <button type="button" data-sec="158.73400"><time>02:39</time>Pull back from the table</button>
+          <button type="button" data-sec="161.73400"><time>02:42</time>Five real-world and twelve simulated tasks</button>
+          <button type="button" data-sec="162.36733"><time>02:42</time>It Takes Two</button>
+        </div>
+      </details>
+    </div>
+  </section>
+  <article class="column intro">
+    <p><strong>RoboITT</strong> uses replay-based takeovers to improve the robot’s policy. We replay failed attempts and train the policy on successful corrections. A <em class="blue">proactive takeover</em> teaches the robot to avoid an error. A <em class="orange">reactive takeover</em> teaches it to recover.</p>
+  </article>
+<section id="tasks" aria-labelledby="tasks-title">
+    <div class="column"><span class="kicker">Real robot &nbsp; / &nbsp; White table</span><h2 id="tasks-title">Five tasks, seven camera views</h2>
+    <p>Switch between a smooth first attempt and a successful recovery. Change camera views at any time without losing your place.</p></div>
+    <div class="column task-strip" role="group" aria-label="Choose a real-robot task">
+      <button type="button" data-demo="peg" aria-label="Peg insertion" aria-pressed="true" aria-controls="demo-video">
+        <img src="assets/home-5/peg.webp" loading="lazy" width="416" height="260" alt=""><span class="task-name">Peg insertion</span>
+      </button>
+      <button type="button" data-demo="headphones" aria-label="Headphones" aria-pressed="false" aria-controls="demo-video">
+        <img src="assets/home-5/headphones.webp" loading="lazy" width="416" height="260" alt=""><span class="task-name">Headphones</span>
+      </button>
+      <button type="button" data-demo="blocks" aria-label="Building blocks" aria-pressed="false" aria-controls="demo-video">
+        <img src="assets/home-5/blocks.webp" loading="lazy" width="416" height="260" alt=""><span class="task-name">Building blocks</span>
+      </button>
+      <button type="button" data-demo="drawer" aria-label="Drawer retrieval" aria-pressed="false" aria-controls="demo-video">
+        <img src="assets/home-5/drawer.webp" loading="lazy" width="416" height="260" alt=""><span class="task-name">Drawer retrieval</span>
+      </button>
+      <button type="button" data-demo="cassette" aria-label="Cassette player" aria-pressed="false" aria-controls="demo-video">
+        <img src="assets/home-5/cassette.webp" loading="lazy" width="416" height="260" alt=""><span class="task-name">Cassette player</span>
+      </button>
+    </div>
+    <figure class="column demo-player">
+      <div class="demo-controls">
+        <label hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg>
+          <select id="demo-task" aria-label="Robot task"></select>
+        </label>
+        <label>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="M10.5 6.6 14.5 4.5v7l-4-2.1z"/></svg>
+          <select id="demo-camera" aria-label="Camera view"></select>
+        </label>
+        <div class="env-tabs" role="group" aria-label="Trial">
+          <button type="button" aria-pressed="true" aria-controls="demo-video">Smooth execution</button>
+          <button type="button" aria-pressed="false" aria-controls="demo-video">Recovery</button>
+        </div>
+      </div>
+      <div class="demo-screen">
+        <video loading="lazy" id="demo-video" muted controls controlslist="nodownload" playsinline preload="none" aria-describedby="demo-caption"></video>
+        <canvas hidden aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <div class="demo-notes">
+          <button type="button" id="demo-cue" aria-controls="demo-video"></button>
+          <span id="demo-caption" aria-live="polite"></span>
+        </div>
+        <div class="demo-path" hidden>
+          <button id="demo-path-toggle" type="button" aria-controls="demo-video"></button>
+          <span class="demo-legend"></span>
+        </div>
+      </figcaption>
+    </figure>
+</section>
+<section class="section column" id="overview" aria-labelledby="overview-heading">
+    <span class="kicker">Method &nbsp; / &nbsp; Overview</span>
+    <h2 id="overview-heading">Learning from a missed grasp</h2>
+    <p>The gripper closes, but the peg stays on the table. On replay, the operator can <em class="blue">adjust the approach before the gripper closes</em> or <em class="orange">reopen the gripper and try again after the miss</em>. We keep successful corrections for the next round of training. Select a module in either figure to jump to its demo.</p>
+    <figure class="research-teaser" id="annotated-rollout">
+      <div class="figure-links">
+        <button type="button" class="open-figure" aria-label="Enlarge Figure 1" aria-controls="large-figure" aria-haspopup="dialog">
+          <img loading="lazy" src="assets/annotated-rollout.webp?v=20261230-1651" width="3200" height="1962" alt="Five physical tasks, two takeover timings for a missed grasp and the actions retained for training. Mean success rises from 14% to 67% and then 84%.">
+        </button>
+        <a class="module-link" href="#attribution" aria-label="01 · Failure attribution" title="01 · Failure attribution"></a>
+        <a class="module-link" href="#takeover" aria-label="02 · Takeover timing" title="02 · Takeover timing"></a>
+        <a class="module-link" href="#robotwin" aria-label="03 · Repair agent" title="03 · Repair agent"></a>
+        <a class="module-link" href="#cleaning" aria-label="04 · Data quality control" title="04 · Data quality control"></a>
+        <a class="module-link" href="#iterations" aria-label="Training rounds and policy updates" title="Training rounds and policy updates"></a>
+      </div>
+      <figcaption><span>Figure 1 &nbsp;·&nbsp; Learning to prevent and recover</span></figcaption>
+    </figure>
+    <figure class="method-map" id="method-figure">
+      <div class="diagram figure-links">
+        <button type="button" class="open-figure" aria-label="Enlarge Figure 2" aria-controls="large-figure" aria-haspopup="dialog">
+          <img loading="lazy" src="assets/method-overview.webp?v=20261230-1651" width="3360" height="2066" alt="One round of RoboITT. A failed bowl stack is replayed to locate the error, choose takeover points, repair the grasp and filter the correction. The new examples join the training data for the next policy.">
+        </button>
+        <a class="module-link" href="#attribution" aria-label="01 · Failure attribution" title="01 · Failure attribution"></a>
+        <a class="module-link" href="#takeover" aria-label="02 · Takeover timing" title="02 · Takeover timing"></a>
+        <a class="module-link" href="#robotwin" aria-label="03 · Repair agent" title="03 · Repair agent"></a>
+        <a class="module-link" href="#cleaning" aria-label="04 · Data quality control" title="04 · Data quality control"></a>
+        <a class="module-link" href="#iterations" aria-label="Training rounds and policy updates" title="Training rounds and policy updates"></a>
+      </div>
+      <figcaption><span>Figure 2 &nbsp;·&nbsp; One round of RoboITT</span><button type="button" id="enlarge" aria-haspopup="dialog" aria-controls="large-figure">⤢ &nbsp;Enlarge figure</button></figcaption>
+    </figure>
+  </section>
+  <dialog id="large-figure" aria-labelledby="figure-name">
+    <form method="dialog"><strong id="figure-name">RoboITT</strong><button type="button" id="zoom" aria-pressed="false">Zoom in</button><button>Close ×</button></form>
+    <div tabindex="0" aria-label="Figure viewport"><img alt=""></div>
+  </dialog>
+<section class="shell section" id="method">
+      <div class="column"><span class="kicker">Real robot &nbsp; / &nbsp; Green PnP board</span>
+        <h2>Training demonstrations</h2>
+        <p>Choose a task to follow it through all four agents. The head and wrist cameras show the same trial.</p>
+
+      </div>
+      <div class="training-controls">
+        <select aria-label="Training task" id="training-task"></select>
+      </div>
+      <div class="trial-picker" role="group" aria-label="Training task">
+        <button data-trial="task4" aria-pressed="true" data-start="139" data-note="Watch the gripper guide the peg into the socket. Two segments from this trial are used for training."><img loading="lazy" src="assets/pnp/task4.webp" alt="">Peg insertion</button>
+        <button data-trial="guaerji" aria-pressed="false" data-start="145" data-note="The operator repositions the gripper around the headband and lifts the headphones over the stand."><img loading="lazy" src="assets/pnp/guaerji.webp" alt="">Headphones</button>
+        <button data-trial="jimu" aria-pressed="false" data-start="125" data-note="The gripper misses the block, reopens and moves back to the base."><img loading="lazy" src="assets/pnp/jimu.webp" alt="">Building blocks</button>
+        <button data-trial="retrieve" aria-pressed="false" data-start="535" data-note="The gripper closes beside the rack, then reopens and lifts the rack out from a new angle."><img loading="lazy" src="assets/pnp/retrieve.webp" alt="">Drawer retrieval</button>
+        <button data-trial="cidaiji" aria-pressed="false" data-start="205" data-note="The gripper tries to grasp the cassette again at the slot. Later, it makes a second attempt to press Play."><img loading="lazy" src="assets/pnp/cidaiji.webp" alt="">Cassette player</button>
+      </div>
+      <figure class="trial-view">
+        <div class="feed"><span>Head camera</span><span>Right wrist</span></div>
+        <video loading="lazy" poster="assets/pnp/task4.webp" playsinline muted controls controlslist="nodownload" preload="none" aria-label="Peg insertion · head and right wrist"></video>
+        <figcaption><button class="button primary trial-play">▶ Watch correction</button><span class="trial-caption" aria-live="polite">Watch the gripper guide the peg into the socket. Two segments from this trial are used for training.</span></figcaption>
+      </figure>
+      <div class="method-position"><nav class="chapters" aria-label="Method demos"><a href="#attribution" aria-label="01 Failure Attribution Agent" title="01 Failure Attribution Agent"><span>01</span>Attribution</a><a href="#replay" aria-label="Replay workbench" title="Replay workbench"><span>↘</span>Replay</a><a href="#takeover" aria-label="02 Takeover Selection Agent" title="02 Takeover Selection Agent"><span>02</span>Takeover</a><a href="#robotwin" aria-label="03 Repair Agent" title="03 Repair Agent"><span>03</span>Repair</a><a href="#cleaning" aria-label="04 Data Quality Control Agent" title="04 Data Quality Control Agent"><span>04</span>Data quality</a></nav></div>
+    </section>
+<section class="lab" id="attribution" aria-labelledby="attribution-title">
+      <div class="column"><span class="kicker">01 &nbsp; / &nbsp; Failure Attribution Agent</span><h2 id="attribution-title">When did the error first appear?</h2><p>The agent marks the first visible sign of an error. Select a red marker to inspect the corresponding video frame, or drag along the curve to follow the motion.</p></div>
+      <div class="bench">
+        <div class="options" role="group" aria-label="Failure Attribution Agent examples"></div>
+        <div class="monitor">
+          <div class="feed"><span></span><span></span></div>
+          <video loading="lazy" poster="assets/pnp/replay.webp" playsinline muted controls controlslist="nodownload" preload="none" aria-label="Failure Attribution Agent demonstration"></video>
+          <div class="meter" aria-hidden="true"><div></div><i></i></div>
+          <div class="readout"><output></output><span></span></div>
+          <div class="tools"></div>
+        </div>
+        <div class="evidence"></div>
+      </div>
+      <p class="column source">The intervention clips come from the training records. The missed grasp in the peg insertion demo comes from a separate failed trial.</p>
+    </section>
+    <section class="lab station" id="replay">
+ <div class="column"><span class="kicker">Replay and recovery</span><h2>Replay the approach</h2><p>Select a frame and choose whether to pause there or continue to a takeover example. In RoboTwin, compare the failed attempt with a retry from the same state.</p></div>
+ <iframe title="Stereo Material Workbench · replay" loading="lazy" data-workbench="assets/home-5/workbench.html?v=329d82df3b#replay" allowfullscreen></iframe>
+ <p class="column source">The workbench plays recorded trials. For peg insertion, select Before or Miss to see how the timing changes the correction.</p>
+ </section><section class="lab station" id="takeover">
+ <div class="column"><span class="kicker">02 &nbsp; / &nbsp; Takeover Selection Agent</span><h2>Choose when to take over</h2><p>RoboITT tests two takeover timings independently. A <em class="blue">proactive takeover</em> starts before the error to prevent it. A <em class="orange">reactive takeover</em> starts at the first visible sign of the error to recover from it.</p></div>
+ <iframe title="Stereo Material Workbench · takeover" loading="lazy" data-workbench="assets/home-5/workbench.html?v=329d82df3b#takeover" allowfullscreen></iframe>
+ <p class="column source">The human and policy examples come from separate trials. The camera views within each recording are synchronized.</p>
+</section>
+<section id="robotwin" class="lab"><div class="column"><span class="kicker">03 &nbsp; / &nbsp; Repair Agent</span><h2>How does the robot complete the task?</h2><p>Watch a human operator and a trained policy complete the task on the real robot. In RoboTwin, compare a frozen policy with an expert planner that adapts to the current scene.</p></div>
+<div class="column planner-box"><div class="task-head"><select aria-label="Simulation task"><optgroup label="Featured cases"><option value="stack_blocks_three">Stack blocks</option><option value="handover_mic">Pass microphone</option><option value="place_bread_basket">Bread in basket</option><option value="hanging_mug">Hang mug</option></optgroup><optgroup label="More simulations"><option value="stack_bowls_two">Stack bowls</option><option value="click_bell">Ring bell</option><option value="stamp_seal">Stamp seal</option><option value="place_bread_skillet">Bread in skillet</option><option value="place_phone_stand">Phone stand</option><option value="rotate_qrcode">Rotate QR code</option><option value="scan_object">Scan object</option><option value="turn_switch">Turn switch</option></optgroup></select><div class="actor-options"></div></div><video loading="lazy" muted controls controlslist="nodownload" playsinline preload="none" poster="assets/pnp/prevent36.webp"></video></div>
+<p class="column source" aria-live="polite"></p>
+<div class="column sim-evidence">
+  <button id="open-repair" type="button">Inspect the bell program in RoboTwin ↘</button>
+  <div id="repairs" hidden>
+    <span class="kicker">RoboTwin &nbsp; / &nbsp; Program revisions</span>
+    <h3>How does the agent revise a program?</h3>
+    <p>Between batches, the agent reviews failures and proposes a revision. It tests both versions on the same 20% of cases held out for evaluation and keeps the revision only if it succeeds more often. <a data-paper="5" role="link" aria-disabled="true">Method</a></p>
+
+    <details id="bell-program">
+      <summary>Ring the bell · Compare planner versions</summary>
+      <p>Both versions press and hold the bell. They differ in when the gripper pulls back.</p>
+      <div class="version old"><h4>Earlier program · Right view</h4><p>The gripper pulls back and pauses only if the simulator has not yet signaled success.</p>
+        <pre><code>if not getattr(env, &quot;stage_success_tag&quot;, False):
+    yield from _move(p, side, &quot;button_retreat&quot;, z=depth)
+    yield from p.settle(stage=&quot;button_settle&quot;)</code></pre></div>
+      <div class="version new"><h4>Revised program · Left view</h4><p>The gripper pulls back and pauses after every press.</p>
+        <pre><code>yield from _move(p, side, &quot;button_retreat&quot;, z=depth)
+yield from p.settle(stage=&quot;button_settle&quot;)</code></pre></div>
+      <button id="play-bell" type="button">▶ Watch both bell trials</button>
+      <p class="mini-note">Both trials succeeded. The scenes and takeover times differ, so these clips illustrate the revision but cannot isolate its effect.</p>
+    </details>
+    <h4 class="recorded-cases">How the expert adapts to the current state</h4>
+    <div id="repair-tabs" class="inline-tabs" role="group" aria-label="Program adaptation cases"></div>
+    <div class="repair-notes"><p id="r-problem"></p><p id="r-rule"></p></div>
+    <div class="repair-pair" aria-live="polite">
+      <figure><h4>Original policy</h4><img alt=""><figcaption></figcaption></figure>
+      <figure><h4>State-aware expert</h4><img alt=""><figcaption></figcaption></figure>
+    </div>
+    <div class="inline-tabs" id="repair-steps" role="group" aria-label="Recorded moments"></div>
+    <p class="mini-note">Recorded observations from the same starting state. <a id="r-fig" data-paper="14" role="link" aria-disabled="true">Figure 9</a></p>
+  </div>
+</div>
+</section>
+<section class="lab" id="cleaning" aria-labelledby="cleaning-title">
+      <div class="column"><span class="kicker">04 &nbsp; / &nbsp; Data Quality Control Agent</span><h2 id="cleaning-title">Which actions are kept for training?</h2><p>The agent discards failed attempts and excludes actions before takeover from the training loss. It then filters out pauses and ineffective movements. Select a segment to see which frames it kept or removed.</p></div>
+      <div class="bench">
+        <div class="options" role="group" aria-label="Data Quality Control Agent examples"></div>
+        <div class="monitor">
+          <div class="feed"><span></span><span></span></div>
+          <video loading="lazy" poster="assets/pnp/task4.webp" playsinline muted controls controlslist="nodownload" preload="none" aria-label="Data Quality Control Agent demonstration"></video>
+          <div class="meter" aria-hidden="true"><div></div><i></i></div>
+          <div class="readout"><output></output><span></span></div>
+          <div class="tools"></div>
+        </div>
+        <div class="evidence"></div>
+      </div>
+      <p class="column source">The training index defines the retained segments. Short segments play at quarter speed. For peg insertion, the takeover frame is estimated from the controller log.</p>
+    </section>
+  <section class="column section" id="iterations" aria-labelledby="iteration-heading">
+    <span class="kicker">RoboTwin &nbsp; / &nbsp; Policy updates</span>
+    <h2 id="iteration-heading">What changes after training?</h2>
+    <p>In each round, we train on the original demonstrations and all verified corrections collected so far. Failures of the updated policy guide the next round.</p>
+    <div class="round-player">
+      <div class="round-tools"><select aria-label="Choose a task to compare training rounds" id="round-task"></select><span id="round-setting"></span></div>
+      <video loading="lazy" muted playsinline controls controlslist="nodownload" preload="none" poster="assets/rounds/stack_blocks_three.webp" aria-label="Base policy and two training rounds"></video>
+      <div class="round-outcomes" role="group" aria-label="View all runs or focus on one run"></div>
+    </div>
+    <p class="mini-note" id="round-notes"></p>
+    <p class="mini-note">We selected these examples to illustrate improvement. The results below cover all 50 tasks.</p>
+  </section>
+<section class="shell section" id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <div>
+          <h2 id="results-title">Results</h2>
+          <p>Mean success across five real-robot tasks rose from 14% at baseline to 67% after Round 1 and 84% after Round 2.</p>
+        </div>
+      </div>
+      <figure class="result-plate">
+        <div class="result-layout">
+          <div class="result-plot">
+            <p>Mean success rate (%)</p>
+            <svg class="success-chart" viewBox="0 0 600 291" role="img" aria-labelledby="chart-title chart-desc">
+              <title id="chart-title">Mean success across 50 simulated tasks and five real-robot tasks by training round</title>
+              <desc id="chart-desc">On Clean, the success rate rose from 70.68% for the base policy to 80.16% in Round 1 and 83.28% in Round 2. Random success rates were 43.74%, 53.08%, and 57.14%, respectively. The equally weighted mean across five real-robot tasks was 14% at baseline, 67% in Round 1 and 84% in Round 2. Each policy ran 20 trials per task.</desc>
+              <g class="plot-grid">
+                <path d="M48 34H467 M48 139H467 M48 244H467"/>
+              </g>
+              <g class="plot-label" text-anchor="end">
+                <text x="35" y="39">100</text><text x="35" y="144">50</text><text x="35" y="249">0</text>
+              </g>
+              <g class="plot-label" text-anchor="middle">
+                <text x="86" y="275">Base</text><text x="262" y="275">Round 1</text><text x="438" y="275">Round 2</text>
+              </g>
+              <g class="plot-series plot-clean">
+                <polyline points="74,95.572 250,75.664 426,69.112"/>
+                <circle cx="74" cy="95.572" r="5"/><circle cx="250" cy="75.664" r="5"/><circle cx="426" cy="69.112" r="5"/>
+                <g text-anchor="middle"><text x="74" y="79">70.68</text><text x="250" y="59">80.16</text><text x="409" y="51">83.28</text></g>
+                <text x="478" y="76">Sim · Clean</text>
+              </g>
+              <g class="plot-series plot-random">
+                <polyline points="74,152.146 246,132.532 426,124.006"/>
+                <rect x="69" y="147.146" width="10" height="10"/><rect x="241" y="127.532" width="10" height="10"/><rect x="421" y="119.006" width="10" height="10"/>
+                <g text-anchor="middle"><text x="74" y="175">43.74</text><text x="242" y="170">53.08</text><text x="426" y="161">57.14</text></g>
+                <text x="478" y="129">Sim · Random</text>
+              </g>
+              <g class="plot-series plot-real">
+                <polyline points="98,214.6 278,103.3 450,67.6"/>
+                <path class="mean-mark" d="M98 207.6l7 7-7 7-7-7Z M278 96.3l7 7-7 7-7-7Z M450 60.6l7 7-7 7-7-7Z"/>
+                <g text-anchor="middle"><text x="87" y="198">14%</text><text x="251" y="101">67%</text><text x="450" y="24">84%</text></g>
+                <path d="M450 31V56 M459 64L473 44" fill="none" stroke="currentColor"/>
+                <text x="478" y="45">Real · 5-task mean</text>
+              </g>
+            </svg>
+          <table class="compact-results" aria-label="Success rates by round, in percent"><thead><tr><th>Setting</th><th>Base</th><th>Round 1</th><th>Round 2</th></tr></thead>
+            <tbody><tr><th>Clean</th><td>70.68</td><td>80.16</td><td>83.28</td></tr><tr><th>Random</th><td>43.74</td><td>53.08</td><td>57.14</td></tr><tr class="real-row"><th scope="row">Real · 5 tasks</th><td>14</td><td>67</td><td>84</td></tr></tbody>
+          </table>
+          </div>
+          <div class="result-change">
+            <p>Gain from Base to Round 2 (percentage points)</p>
+            <dl class="result-deltas">
+              <div><dt>Clean</dt><dd><span>+12.60</span> <small>pp</small></dd></div>
+              <div><dt>Random</dt><dd><span>+13.40</span> <small>pp</small></dd></div>
+              <div class="real-gain"><dt>Real robot</dt><dd><span>+70</span> <small>pp</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption>
+          <span>RoboTwin · 50 tasks. Real robot · 5 equally weighted tasks, 20 trials per task per policy.</span>
+          <a data-paper="7" role="link" aria-disabled="true">Simulation · Table 1</a>
+        </figcaption>
+      </figure>
+</section>
+<section class="shell section abstract-section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>A failed robot trial reveals where a policy struggles, but the recorded actions alone rarely show how to avoid the error or recover from it. We introduce <strong>RoboITT</strong>, an iterative post-training method that turns failed trials into corrective demonstrations for vision-language-action (VLA) policies.</p>
+        <p>RoboITT identifies the first visible sign of an error and explores two takeover timings independently. It replays earlier states to find a proactive correction and returns to the error onset to demonstrate recovery. On the real robot, either a human operator or another policy takes control. In RoboTwin, we compare a frozen policy with an expert program that replans using the poses of the robot and objects at takeover.</p>
+        <p>RoboITT keeps successful corrections, filters out ineffective actions and excludes actions before takeover from the training loss. Each update uses the original demonstrations and all corrections retained so far. The updated policy’s failures guide the next round. Across 50 bimanual tasks in RoboTwin 2.0, two rounds of training increased the mean success rate of π₀.₅ from 70.68% to 83.28% on Clean and from 43.74% to 57.14% on Random.</p>
+      </div>
+    </section>
+
+    <section class="shell section paper-section" id="paper" aria-labelledby="paper-title">
+      <div class="paper-detail">
+        <h2 id="paper-title">Cite RoboITT</h2>
+        <p class="paper-title"><cite>It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers</cite></p>
+      </div>
+      <div class="paper-actions"><a class="button secondary" data-paper role="link" aria-disabled="true">Paper</a><button class="button secondary" type="button" id="copy-citation" hidden>Copy BibTeX</button><span class="copy-status" role="status"></span></div>
+      <details class="citation">
+        <summary>BibTeX</summary>
+        <pre id="bibtex">@misc{wo2026itt,
+  title = {It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers},
+  author = {Wo, Zengyi and Cao, Yukang and Zhang, Shiyu and Lou, Zeyu and Yuan, Chengjing and Tan, Wende and Cui, ZY and Yang, Jingkang and Wang, Liang and Si, Chenyang},
+  year = {2026}
+}</pre>
+      </details>
+    </section>
+  </main>
+  <nav aria-label="On this page" id="contents" hidden>
+    <a href="#top" class="scroll-brand">RoboITT</a><span id="section-name"></span>
+    <button id="chapters-toggle" aria-controls="chapters-panel" aria-expanded="false"><span aria-hidden="true">☰</span> Contents</button>
+    <div id="chapters-panel" hidden>
+      <a href="#top">RoboITT ↑</a><a href="#film">Film</a><a href="#tasks">Robot demos</a><a href="#overview">Method overview</a><a href="#method">Training demos</a>
+      <a href="#attribution">01 &nbsp; Attribution</a><a href="#replay">↳ &nbsp; Replay</a><a href="#takeover">02 &nbsp; Takeover</a><a href="#robotwin">03 &nbsp; Repair</a><a href="#cleaning">04 &nbsp; Data quality</a>
+      <a href="#iterations">Training rounds</a><a href="#results">Results</a><a href="#abstract">Abstract</a><a href="#paper">Citation</a>
+    </div>
+  </nav>
+
+  <footer class="shell footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>RoboITT</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

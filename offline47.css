@@ -1,0 +1,185 @@
+html body.clean[data-ui] main.app{padding:0 18px 18px;min-height:0;display:block}
+html body.clean[data-ui] .topbar{display:flex!important;position:static;justify-content:space-between;min-height:60px;gap:10px;margin:0 -18px;padding:10px 18px}
+.stage-actions{font-size:12px;color:var(--secondary)}
+html body.clean[data-ui] main.app>.context-bar{display:grid!important;grid-template-columns:1fr 1fr auto;align-items:end;margin:14px 0;padding:0;gap:12px}
+html body.clean[data-ui] main.app .workspace{display:grid!important;grid-template-columns:minmax(0,1fr) 306px;grid-template-areas:"viewer rail";gap:14px;align-items:start}
+html body.clean[data-ui] .workspace .rail{display:grid!important;grid-area:rail;grid-template-columns:minmax(0,1fr);gap:12px;position:static}
+html body.clean[data-ui] .workspace .viewer{grid-area:viewer;min-width:0}
+#imageStage video{display:block;width:100%;height:100%;object-fit:contain;background:#0d1a20}
+html body.clean[data-ui] .workspace .viewer #imageStage.guide{aspect-ratio:16/9}
+html body.clean[data-ui] #manualReplay,html body.clean[data-ui] #webReplayControls{display:grid!important;padding:14px;gap:10px;min-width:0}
+html body.clean[data-ui] #playOptions{display:grid!important;grid-template-columns:.8fr 1.2fr;gap:8px}
+#presets{display:flex;gap:6px;flex-wrap:wrap}
+html body.clean[data-ui] .app :is(select,input,button){min-height:36px;height:auto;max-width:100%;font-size:13px;min-width:0}
+html body.clean[data-ui] .app button{padding:7px 10px}
+html body.clean[data-ui] .app :is(select,input){width:100%}
+#playEpisode{display:block!important}
+html body.clean[data-ui] .app [hidden]{display:none!important}
+.app .field{min-width:0}
+.app .hint,#note{margin:0;line-height:1.42;font-size:13px;color:var(--secondary)}
+#bar{accent-color:var(--accent);width:100%;height:7px;display:block;margin:10px auto}
+.viewer-line{font:13px var(--mono)}
+html body.clean[data-ui] .panel-heading{display:flex;align-items:center;justify-content:space-between}
+html body.clean[data-ui] .stereo-strip{display:grid;grid-template-columns:1fr 1fr}
+html body.clean[data-ui] .stereo-strip span{padding:7px 12px;font-size:12px}
+html body.clean[data-ui] .app .viewer-footer{display:block;padding:14px}
+@media(max-width:810px){
+html body.clean[data-ui] main.app .workspace{grid-template-columns:1fr;grid-template-areas:"viewer" "rail"}
+html body.clean[data-ui] main.app>.context-bar{grid-template-columns:1fr 1fr}
+#loadEpisode{grid-column:1/-1}
+html body.clean[data-ui] main.app{padding:0 10px 10px}
+html body.clean[data-ui] .topbar{margin:0 -10px;padding:10px;flex-wrap:wrap}
+html body.clean[data-ui] .app .rail{grid-template-columns:1fr}
+}
+html body.clean[data-ui] main.app{padding:0 12px 12px}
+html body.clean[data-ui] .topbar{margin:0 -12px;min-height:42px;padding:5px 12px}
+html body.clean[data-ui] .brand{font-size:14px}
+.brand svg{width:32px;height:23px}
+html body.clean[data-ui] main.app>.context-bar{margin:9px 0;gap:8px}
+html body.clean[data-ui] .workspace .rail{gap:8px}
+html body.clean[data-ui] #manualReplay,html body.clean[data-ui] #webReplayControls{padding:10px;gap:7px}
+html body.clean[data-ui] .app :is(select,input,button){font-size:12px;min-height:31px;padding:5px 8px}
+html body.clean[data-ui] .app select{padding-right:24px}
+html body.clean[data-ui] .app :is(h2,.panel-heading h2){font-size:14px}
+html body.clean[data-ui] .app .viewer>.panel-heading,html body.clean[data-ui] .app .viewer-footer{padding:8px 10px;min-height:0}
+html body.clean[data-ui] .app .stereo-strip span{padding:4px 9px}
+html body.clean[data-ui] .app :is(.hint,#note,.field-label,.viewer-line){font-size:12px}
+#bar{margin:6px auto}
+@media(min-width:760px){html body.clean[data-ui] main.app .workspace{grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"viewer rail";gap:10px}}
+#switcher{display:flex;gap:4px}
+html body.clean[data-ui] #switcher button[aria-pressed=true]{background:#25665e;color:white;border-color:#25665e}
+@media(max-width:759px){#switcher{grid-column:1/-1}#switcher button{flex:1}}
+@media(min-width:760px){
+html body.clean[data-ui] main.app .workspace{grid-template:minmax(0,auto) / minmax(0,1fr) 270px!important;gap:10px!important}
+html body.clean[data-ui] main.app .workspace>.viewer{grid-area:1 / 1 / 2 / 2!important;width:100%!important}
+html body.clean[data-ui] main.app .workspace>.rail{grid-area:1 / 2 / 2 / 3!important;width:100%!important;min-width:0!important}
+}
+@media(max-width:759px){
+html body.clean[data-ui] main.app .workspace{grid-template:auto auto / minmax(0,1fr)!important}
+html body.clean[data-ui] main.app .workspace>.viewer{grid-area:1 / 1!important}
+html body.clean[data-ui] main.app .workspace>.rail{grid-area:2 / 1!important;width:100%!important;min-width:0!important}
+}
+@media(min-width:620px) and (max-width:800px){
+html body.clean[data-ui] main.app{padding:0 8px 8px}
+html body.clean[data-ui] main.app .topbar{min-height:33px;margin:0 -8px;padding:3px 9px}
+html body.clean[data-ui] main.app>.context-bar{grid-template-columns:1fr 1.23fr auto!important;margin:6px 0;gap:6px}
+#loadEpisode,#switcher{grid-column:auto;white-space:nowrap}
+#switcher button{flex:auto}
+html body.clean[data-ui] main.app .workspace{grid-template:auto / minmax(0,1fr) 211px!important;gap:7px!important}
+html body.clean[data-ui] main.app .workspace>.rail{grid-area:1 / 2!important;gap:6px}
+html body.clean[data-ui] main.app :is(#manualReplay,#webReplayControls){padding:7px;gap:5px}
+html body.clean[data-ui] main.app :is(button,input,select){min-height:27px!important;height:28px!important;padding:3px 6px!important;font-size:12px!important}
+html body.clean[data-ui] main.app select{padding-right:17px!important;background-position:right 5px center}
+html body.clean[data-ui] main.app .context-bar .field-label,html body.clean[data-ui] #handoffState,html body.clean[data-ui] #manualReplay .panel-heading,#trajectoryResult:empty{display:none!important}
+html body.clean[data-ui] main.app .context-bar .field-label{display:block!important;position:absolute;clip-path:inset(50%);width:1px;height:1px}
+html body.clean[data-ui] main.app .viewer>.panel-heading{padding:3px 8px}
+html body.clean[data-ui] main.app .viewer-footer{padding:6px 8px}
+html body.clean[data-ui] main.app #playOptions{grid-template-columns:70px 1fr;gap:4px}
+html body.clean[data-ui] main.app .field{gap:3px}
+html body.clean[data-ui] main.app .field-label{font-size:11px;white-space:nowrap}
+html body.clean[data-ui] main.app #presets{gap:4px}
+html body.clean[data-ui] main.app #presets button{flex:auto;padding:2px 4px!important}
+html body.clean[data-ui] main.app .panel-heading h2{font-size:13px}
+html body.clean[data-ui] main.app .status{font-size:11px;padding:2px 6px}
+}
+@media(min-width:620px) and (max-width:800px){
+html body.clean[data-ui] main.app{min-height:392px}
+html body.clean[data-ui] main.app .workspace{margin-top:0!important}
+html body.clean[data-ui] main.app #webReplayControls .panel-heading{flex-wrap:nowrap!important;gap:2px!important;flex-direction:row!important}
+html body.clean[data-ui] main.app #playOptions .field{min-width:0!important;width:100%!important}
+html body.clean[data-ui] main.app #pauseAfter{min-width:0!important;box-sizing:border-box;width:100%!important}
+html body.clean[data-ui] main.app select{background-image:none!important;appearance:auto!important;padding-right:1px!important}
+}
+html body.clean[data-ui] main.app:not(.sim-mode) .sim-tools,
+html body.clean[data-ui] main.app.sim-mode .rail #manualReplay,
+html body.clean[data-ui] main.app.sim-mode .rail #webReplayControls,
+html body.clean[data-ui] main.app.sim-mode .context-bar>:not(:first-child),
+html body.clean[data-ui] main.app.sim-mode .stereo-strip,
+html body.clean[data-ui] main.app.sim-mode .viewer-footer .viewer-line,
+html body.clean[data-ui] main.app.sim-mode #bar{display:none!important}
+html body.clean[data-ui] main.app.sim-mode .context-bar{grid-template-columns:1fr!important}
+html body.clean[data-ui] main.app.sim-mode .context-bar select{max-width:280px}
+html body.clean[data-ui] main.app.sim-mode .workspace .viewer #imageStage{aspect-ratio:16/9!important;height:auto!important}
+html body.clean[data-ui] main.app.sim-mode .sim-tools{display:grid;padding:12px;gap:8px}
+.sim-tools p{white-space:pre-line;font-size:13px;line-height:1.7;margin:0}
+html body.clean[data-ui] main.app .sim-tools button[aria-pressed=true]{background:#345c78;color:white}
+html body.clean[data-ui] main.app.sim-mode .viewer-footer{padding:4px 8px!important}
+html body.clean[data-ui] main.app.sim-mode .viewer>.panel-heading{min-height:0!important;padding:3px 8px!important}
+html body.clean[data-ui] main.app.sim-mode .viewer>.panel-heading{display:none!important}
+html body.clean[data-ui] main.app.sim-mode .context-bar{grid-template-columns:minmax(0,1fr) auto!important}
+html body.clean[data-ui] main.app.sim-mode .context-bar::after{content:'RoboTwin';font-size:12px;color:#375b73;align-self:center;padding-right:8px}
+@media(min-width:620px) and (max-width:800px){
+html body.clean[data-ui] main.app.sim-mode .workspace{grid-template-columns:minmax(0,1fr) 211px!important}
+html body.clean[data-ui] main.app.sim-mode .viewer-footer{padding:10px 8px!important}
+}
+
+/* A single set of controls, expanded beside the film and tucked below it on phones. */
+html body.clean[data-ui] main.app #frameSettings {min-width:0;margin:0;padding:0;border:0}
+html body.clean[data-ui] main.app #frameSettings summary {display:none}
+html body.clean[data-ui] main.app #presets button[aria-pressed="true"] {
+  border-color:#527b9c!important;
+  background-color:#eaf0f5!important;
+  color:#254760!important;
+}
+@media(max-width:619px){
+ html body.clean[data-ui] main.app{padding:0 8px 8px}
+ html body.clean[data-ui] main.app .topbar {padding:4px 8px;min-height:39px;gap:4px;margin-inline:-8px;flex-wrap:nowrap}
+ html body.clean[data-ui] main.app .topbar .brand {font-size:14px!important;gap:5px;min-width:0;letter-spacing:-.025em}
+ html body.clean[data-ui] main.app .brand-mark svg {width:22px}
+ html body.clean[data-ui] main.app .stage-actions .env-tabs button {padding:0 9px!important;height:29px!important}
+ html body.clean[data-ui] main.app>.context-bar {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:6px;margin:7px 0}
+ html body.clean[data-ui] main.app>.context-bar .field-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ html body.clean[data-ui] main.app>.context-bar label.field {gap:0}
+ html body.clean[data-ui] main.app :is(select,input,button) {min-height:33px;padding:5px 6px;font-size:12px}
+ html body.clean[data-ui] main.app select {appearance:auto!important;background-image:none!important;padding-right:1px}
+ html body.clean[data-ui] main.app .workspace {margin:0;gap:7px}
+ html body.clean[data-ui] main.app .workspace .rail {gap:6px}
+ html body.clean[data-ui] main.app .viewer>.panel-heading {padding:4px 8px}
+ html body.clean[data-ui] main.app .viewer .stereo-strip span {padding:3px 8px}
+ html body.clean[data-ui] main.app .viewer-footer {padding:6px 8px}
+ html body.clean[data-ui] main.app .viewer #bar {margin:4px auto;height:5px}
+ html body.clean[data-ui] main.app :is(#manualReplay,#webReplayControls,.sim-tools) {padding:7px;gap:6px}
+ html body.clean[data-ui] main.app :is(#manualReplay,#webReplayControls) .panel-heading {display:none!important}
+ html body.clean[data-ui] main.app #presets {gap:5px}
+ html body.clean[data-ui] main.app #presets button {flex:1 0 auto}
+ html body.clean[data-ui] main.app #webReplayControls {grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.clean[data-ui] main.app #frameSettings {grid-column:1/-1}
+ html body.clean[data-ui] main.app #frameSettings summary {
+   display:list-item;cursor:pointer;font:12px/1.4 var(--font-body);color:var(--muted);min-height:30px;padding:6px 2px;
+ }
+ #frameSummary {float:right;font:11px/1.5 var(--mono);color:var(--ink)}
+ #frameSettings[open] > :not(summary) {margin:5px 0}
+ #frameSettings #checkTrajectory {width:100%}
+ #frameSettings #trajectoryResult:empty {display:none}
+ html body.clean[data-ui] main.app.sim-mode .sim-tools {grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+ html body.clean[data-ui] main.app.sim-mode .sim-tools p {font-size:12px;line-height:1.4}
+ html body.clean[data-ui] main.app.sim-mode .sim-tools button:last-child:nth-of-type(odd) {grid-column:1/-1}
+}
+@media(max-width:320px){
+ html body.clean[data-ui] main.app .brand-mark {display:none}
+ html body.clean[data-ui] main.app .topbar .brand {white-space:normal}
+ html body.clean[data-ui] main.app #frameSummary {font-size:10px}
+}
+
+/* Keep the human demonstration picker within the existing replay controls. */
+html body.clean[data-ui] main.app #pegTrials:not([hidden]) {
+ display:flex;gap:3px;min-width:0;
+}
+html body.clean[data-ui] main.app #pegTrials button {
+ flex:1 0 auto;padding-inline:2px!important;font-size:12px!important;
+}
+html body.clean[data-ui] main.app #pegTrials button[aria-pressed=true] {
+ background-color:var(--ink)!important;color:white!important;
+}
+html body.clean[data-ui] main.app #pegTrials [value=prevent36][aria-pressed=true]{background-color:#345f81!important}
+html body.clean[data-ui] main.app #pegTrials [value=recover37][aria-pressed=true]{background-color:#9a461a!important}
+html body.clean[data-ui] main.app #pegTrials:not([hidden])+#presets button {flex:auto}
+
+/* Keep the whole task and camera name readable on narrow screens. */
+@media(max-width:379px){
+ html body.clean[data-ui] main.app:not(.sim-mode)>.context-bar{grid-template-columns:minmax(0,1fr)}
+ html body.clean[data-ui] main.app .context-bar label.field select{padding-inline:6px!important}
+ html body.clean[data-ui] main.app.sim-mode .context-bar::after{display:none}
+ html body.clean[data-ui] main.app.sim-mode .context-bar{grid-template-columns:minmax(0,1fr)!important}
+ html body.clean[data-ui] main.app.sim-mode .context-bar select{max-width:none}
+}
